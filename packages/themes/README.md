@@ -28,11 +28,11 @@ applyTheme(lightTheme)
 
 Polaris has three independent axes. Any combination works:
 
-| Axis   | Values                                                                   | Applied with  | Changes                                                           |
-| ------ | ------------------------------------------------------------------------ | ------------- | ----------------------------------------------------------------- |
-| Theme  | `light` · `dark`                                                         | `applyTheme`  | `--color-*`                                                       |
-| Style  | `standard` · `soft` · `brutal` · `glass` · `app` · `editorial` · `block` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
-| Accent | `blue` · `green` · `ink` · `olive`                                       | `applyAccent` | `--color-primary*`                                                |
+| Axis   | Values                                                           | Applied with  | Changes                                                           |
+| ------ | ---------------------------------------------------------------- | ------------- | ----------------------------------------------------------------- |
+| Theme  | `light` · `dark`                                                 | `applyTheme`  | `--color-*`                                                       |
+| Style  | `standard` · `soft` · `brutal` · `glass` · `editorial` · `block` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
+| Accent | `blue` · `green` · `ink` · `olive`                               | `applyAccent` | `--color-primary*`                                                |
 
 ```ts
 import {
@@ -48,7 +48,7 @@ import {
 applyFoundationTokens()
 applyTheme(darkTheme)
 applyAccent(accents.green, 'dark') // after applyTheme: it overrides the theme's primary
-applyStyle(styles.app)
+applyStyle(styles.editorial)
 ```
 
 - Components read only `--style-*` variables, never a style name, so a new style needs no component changes.
@@ -61,7 +61,7 @@ applyStyle(styles.app)
 | Products                    | `standard`  | `blue`  |
 | Portfolio (mateusneiva.com) | `editorial` | `olive` |
 | Softness                    | `block`     | `ink`   |
-| Licht launcher              | `app`       | `green` |
+| Licht launcher              | `standard`  | `green` |
 
 Create your own style from the standard one:
 
@@ -80,7 +80,7 @@ applyStyle(pixel)
 ## Exports
 
 - `lightTheme`, `darkTheme` — built-in themes
-- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `appStyle`, `editorialStyle`, `blockStyle` — built-in styles
+- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `editorialStyle`, `blockStyle` — built-in styles
 - `accents`, `blueAccent`, `greenAccent`, `inkAccent`, `oliveAccent` — built-in accents
 - `createTheme`, `applyTheme`, `applyFoundationTokens` — theme engine utilities
 - `createStyle`, `applyStyle`, `applyAccent` — style and accent utilities

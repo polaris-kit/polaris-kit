@@ -8,7 +8,7 @@
  * Components only read the `--style-*` CSS variables produced from these
  * tokens; they never check a style's name.
  */
-export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'app' | 'editorial' | 'block'
+export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'editorial' | 'block'
 
 export interface StyleTokens {
   /* Typography */

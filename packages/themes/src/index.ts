@@ -25,7 +25,6 @@ export {
   softStyle,
   brutalStyle,
   glassStyle,
-  appStyle,
   editorialStyle,
   blockStyle
 } from './styles'
