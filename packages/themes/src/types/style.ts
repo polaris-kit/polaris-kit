@@ -8,7 +8,7 @@
  * Components only read the `--style-*` CSS variables produced from these
  * tokens; they never check a style's name.
  */
-export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'editorial' | 'block'
+export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'block'
 
 export interface StyleTokens {
   /* Typography */
@@ -47,6 +47,8 @@ export interface StyleTokens {
   outlineStrokeStrength: string
   /** How much of the button color the outline label keeps (0% = foreground). */
   outlineTint: string
+  /** Outline button background on hover. */
+  outlineFillHover: string
 
   /* Depth & interaction */
   shadowControl: string
@@ -54,6 +56,12 @@ export interface StyleTokens {
   shadowOutline: string
   shadowSurface: string
   press: string
+  /** Transform applied to a button on hover and keyboard focus. */
+  hoverLift: string
+  /** Background of the trail left behind a lifted button (e.g. a hatch); `none` for no trail. */
+  hoverTrail: string
+  /** Where the trail sits while the button is lifted. */
+  hoverTrailOffset: string
   focusRing: string
   focusRingColor: string
 

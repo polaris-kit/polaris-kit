@@ -36,12 +36,17 @@ export const standardStyle = {
     outlineFill: 'transparent',
     outlineStrokeStrength: '100%',
     outlineTint: '100%',
+    // `initial` leaves the variable unset, so the button keeps its own tint of its color.
+    outlineFillHover: 'initial',
 
     shadowControl: 'var(--shadow-md)',
     shadowControlHover: 'var(--shadow-lg)',
     shadowOutline: 'none',
     shadowSurface: 'var(--shadow-sm)',
     press: 'scale(0.97)',
+    hoverLift: 'none',
+    hoverTrail: 'none',
+    hoverTrailOffset: 'none',
     focusRing: '0 0 0 2px var(--color-background), 0 0 0 4px var(--style-focus-ring-color)',
     focusRingColor: 'var(--color-primary)',
 

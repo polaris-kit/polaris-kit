@@ -28,11 +28,11 @@ applyTheme(lightTheme)
 
 Polaris has three independent axes. Any combination works:
 
-| Axis   | Values                                                           | Applied with  | Changes                                                           |
-| ------ | ---------------------------------------------------------------- | ------------- | ----------------------------------------------------------------- |
-| Theme  | `light` · `dark`                                                 | `applyTheme`  | `--color-*`                                                       |
-| Style  | `standard` · `soft` · `brutal` · `glass` · `editorial` · `block` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
-| Accent | `blue` · `green` · `ink` · `olive`                               | `applyAccent` | `--color-primary*`                                                |
+| Axis   | Values                                             | Applied with  | Changes                                                           |
+| ------ | -------------------------------------------------- | ------------- | ----------------------------------------------------------------- |
+| Theme  | `light` · `dark`                                   | `applyTheme`  | `--color-*`                                                       |
+| Style  | `standard` · `soft` · `brutal` · `glass` · `block` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
+| Accent | `blue` · `green` · `ink` · `olive`                 | `applyAccent` | `--color-primary*`                                                |
 
 ```ts
 import {
@@ -48,20 +48,21 @@ import {
 applyFoundationTokens()
 applyTheme(darkTheme)
 applyAccent(accents.green, 'dark') // after applyTheme: it overrides the theme's primary
-applyStyle(styles.editorial)
+applyStyle(styles.brutal)
 ```
 
 - Components read only `--style-*` variables, never a style name, so a new style needs no component changes.
 - `applyStyle(style, element)` works on any element: a subtree can use another style than the page. Apply theme and style to the same element, since `--style-*` values resolve against that element's colors.
+- A style can lift buttons on hover: `brutal` moves them 4px up-left and leaves a hatched trail in the primary color behind (`hoverLift`, `hoverTrail`, `hoverTrailOffset`); pressing drops them back.
 - `applyStyle` and `applyAccent` also set `data-style` / `data-accent` on the element, for your own CSS.
-- A style also picks the type: `editorial` pairs Lora (serif) headings with Space Grotesk and IBM Plex Mono, `block` uses Geist black uppercase, `brutal` uses Space Grotesk headings. Load those fonts in your app; each falls back to the `--font-family-*` stacks.
+- A style also picks the type: `brutal` pairs Lora (serif) headings with Space Grotesk, `block` uses Geist black uppercase. Load those fonts in your app; each falls back to the `--font-family-*` stacks.
 
-| Project                     | Style       | Accent  |
-| --------------------------- | ----------- | ------- |
-| Products                    | `standard`  | `blue`  |
-| Portfolio (mateusneiva.com) | `editorial` | `olive` |
-| Softness                    | `block`     | `ink`   |
-| Licht launcher              | `standard`  | `green` |
+| Project                     | Style      | Accent  |
+| --------------------------- | ---------- | ------- |
+| Products                    | `standard` | `blue`  |
+| Portfolio (mateusneiva.com) | `brutal`   | `olive` |
+| Softness                    | `block`    | `ink`   |
+| Licht launcher              | `standard` | `green` |
 
 Create your own style from the standard one:
 
@@ -80,7 +81,7 @@ applyStyle(pixel)
 ## Exports
 
 - `lightTheme`, `darkTheme` — built-in themes
-- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `editorialStyle`, `blockStyle` — built-in styles
+- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `blockStyle` — built-in styles
 - `accents`, `blueAccent`, `greenAccent`, `inkAccent`, `oliveAccent` — built-in accents
 - `createTheme`, `applyTheme`, `applyFoundationTokens` — theme engine utilities
 - `createStyle`, `applyStyle`, `applyAccent` — style and accent utilities

@@ -1,41 +1,49 @@
 import { createStyle } from './createStyle'
 
 /**
- * Brutal — raw, for portfolios. Square corners, thick ink strokes,
- * hard offset shadows that "sink" on press, mono uppercase labels.
+ * Brutal — the portfolio (mateusneiva.com).
+ *
+ * Square everything, hairline strokes, no resting shadows. Lora headings over
+ * Space Grotesk. On hover a button lifts 4px up-left and leaves a hatched
+ * trail in the primary color behind it; pressing drops it back in place.
+ * Pairs with the olive accent. Load Lora and Space Grotesk in your app.
  */
 export const brutalStyle = createStyle('brutal', {
-  fontDisplay: '"Space Grotesk", var(--font-family-sans)',
-  fontLabel: 'var(--font-family-mono)',
-  displayTracking: '-0.04em',
-  labelTransform: 'uppercase',
-  labelTracking: '0.05em',
+  fontBody: '"Space Grotesk", var(--font-family-sans)',
+  fontDisplay: 'Lora, var(--font-family-serif)',
+  fontLabel: '"Space Grotesk", var(--font-family-sans)',
+  displayWeight: '500',
+  displayTracking: '-0.035em',
+  labelWeight: '500',
 
   radiusControl: 'var(--radius-none)',
   radiusSurface: 'var(--radius-none)',
   radiusCheck: 'var(--radius-none)',
   radiusSwitch: 'var(--radius-none)',
 
-  strokeWidth: '2px',
-  strokeColor: 'var(--color-foreground)',
-  strokeStrong: 'var(--color-foreground)',
-  solidStroke: 'var(--color-foreground)',
+  strokeColor: 'color-mix(in srgb, var(--color-foreground) 15%, transparent)',
+  strokeStrong: 'color-mix(in srgb, var(--color-foreground) 30%, transparent)',
 
-  surface: 'var(--color-background)',
+  surface: 'var(--color-card)',
+  fieldFill: 'var(--color-muted)',
+  outlineFill: 'var(--color-muted)',
+  outlineFillHover: 'color-mix(in srgb, var(--color-foreground) 8%, var(--color-muted))',
+  outlineStrokeStrength: '0%',
+  outlineTint: '0%',
 
-  shadowControl: '4px 4px 0 var(--color-foreground)',
-  shadowControlHover: '6px 6px 0 var(--color-foreground)',
-  shadowOutline: '4px 4px 0 var(--color-foreground)',
-  shadowSurface: '8px 8px 0 var(--color-foreground)',
-  press: 'translate(3px, 3px)',
+  shadowControl: 'none',
+  shadowControlHover: 'none',
+  shadowSurface: 'none',
+  press: 'none',
+  hoverLift: 'translate(-4px, -4px)',
+  hoverTrail:
+    'repeating-linear-gradient(135deg, var(--color-primary) 0 1px, transparent 1px 4px), var(--color-background)',
+  hoverTrailOffset: 'translate(4px, 4px)',
 
-  // Thick strokes and tracked mono caps need more room than standard.
-  controlHeightSm: '2.25rem',
-  controlHeightMd: '2.75rem',
+  controlHeightSm: '2.5rem',
+  controlHeightMd: '3rem',
   controlHeightLg: '3.25rem',
   controlPaddingSm: 'var(--space-4)',
-  controlPaddingMd: 'var(--space-6)',
-  controlPaddingLg: 'var(--space-8)',
-  focusRing: '0 0 0 3px var(--color-background), 0 0 0 6px var(--style-focus-ring-color)',
-  focusRingColor: 'var(--color-foreground)'
+  controlPaddingMd: 'var(--space-5)',
+  controlPaddingLg: 'var(--space-6)'
 })

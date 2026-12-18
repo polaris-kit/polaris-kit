@@ -1,5 +1,6 @@
 .button {
   position: relative;
+  isolation: isolate;
 
   display: inline-flex;
   align-items: center;
@@ -13,6 +14,9 @@
   text-transform: var(--style-label-transform, none);
   letter-spacing: var(--style-label-tracking, 0);
 
+  /* The fill and stroke are painted by ::before so a hover trail (::after) can
+     sit behind them; the element itself stays transparent. */
+  background: transparent;
   border: var(--style-stroke-width, 1px) solid transparent;
   border-radius: var(--style-radius-control, var(--radius-md));
 
@@ -20,10 +24,57 @@
 
   transition:
     transform var(--duration-fast) var(--easing-standard),
-    background var(--duration-fast) var(--easing-standard),
     box-shadow var(--duration-fast) var(--easing-standard);
 
   cursor: pointer;
+}
+
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--style-stroke-width, 1px));
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.button::before {
+  z-index: -1;
+  background: var(--button-fill, transparent);
+  border: var(--style-stroke-width, 1px) solid var(--button-stroke, transparent);
+  transition:
+    background var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+/* Trail left behind when a style lifts the button (brutal: a hatch). */
+.button::after {
+  z-index: -2;
+  background: var(--style-hover-trail, none);
+  opacity: 0;
+  transition:
+    transform var(--duration-fast) var(--easing-standard),
+    opacity var(--duration-fast) var(--easing-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: var(--style-hover-lift, none);
+  }
+
+  .button:hover::after {
+    opacity: 1;
+    transform: var(--style-hover-trail-offset, none);
+  }
+}
+
+.button:focus-visible {
+  transform: var(--style-hover-lift, none);
+}
+
+.button:focus-visible::after {
+  opacity: 1;
+  transform: var(--style-hover-trail-offset, none);
 }
 
 .button:disabled {
@@ -42,6 +93,10 @@
 
 .button:active {
   transform: var(--style-press, scale(0.97));
+}
+
+.button:active::after {
+  transform: none;
 }
 
 /* ------------------------ */
@@ -93,25 +148,26 @@
 /* ------------------------ */
 
 .solid {
-  background: var(--button-bg);
+  --button-fill: var(--button-bg);
+  --button-stroke: var(--style-solid-stroke, transparent);
   color: var(--button-fg);
-  border-color: var(--style-solid-stroke, transparent);
   box-shadow: var(--style-shadow-control, var(--shadow-md));
 }
 
 .solid:hover,
+.solid:active,
+.solid:focus-visible {
+  --button-fill: var(--button-bg-hover);
+}
+
+.solid:hover,
 .solid:active {
-  background: var(--button-bg-hover);
   box-shadow: var(--style-shadow-control-hover, var(--shadow-lg));
 }
 
-.solid:focus-visible {
-  background: var(--button-bg-hover);
-}
-
 .outline {
-  background: var(--style-outline-fill, transparent);
-  border-color: color-mix(
+  --button-fill: var(--style-outline-fill, transparent);
+  --button-stroke: color-mix(
     in srgb,
     var(--button-border) var(--style-outline-stroke-strength, 100%),
     transparent
@@ -127,16 +183,18 @@
 .outline:hover,
 .outline:active,
 .outline:focus-visible {
-  background: color-mix(in srgb, var(--button-border), transparent 85%);
+  --button-fill: var(
+    --style-outline-fill-hover,
+    color-mix(in srgb, var(--button-border), transparent 85%)
+  );
 }
 
 .ghost {
-  background: transparent;
   color: var(--button-bg);
 }
 
 .ghost:hover {
-  background: color-mix(in srgb, var(--button-bg), transparent 85%);
+  --button-fill: color-mix(in srgb, var(--button-bg), transparent 85%);
 }
 
 /* ------------------------ */
@@ -201,11 +259,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button {
+  .button,
+  .button::before,
+  .button::after {
     transition: none;
   }
 
-  .button:active {
-    transform: none;
+  .button:active,
+  .button:hover,
+  .button:focus-visible,
+  .button::after {
+    transform: none !important;
   }
 }

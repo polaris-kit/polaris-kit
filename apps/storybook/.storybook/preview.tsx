@@ -28,7 +28,6 @@ const preview: Preview = {
           { value: 'soft', title: 'Soft' },
           { value: 'brutal', title: 'Brutal' },
           { value: 'glass', title: 'Glass' },
-          { value: 'editorial', title: 'Editorial' },
           { value: 'block', title: 'Block' }
         ],
         dynamicTitle: true
