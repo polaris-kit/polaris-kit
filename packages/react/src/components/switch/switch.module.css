@@ -46,6 +46,7 @@
 }
 
 .input:checked::after {
+  background-color: var(--color-primary-foreground);
   transform: translate(1.25rem, -50%);
 }
 

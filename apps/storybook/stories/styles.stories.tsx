@@ -81,7 +81,7 @@ function StyleCell({ name }: { name: StyleName }) {
       </code>
 
       <section style={surface}>
-        <Heading as="h4">One API, five looks</Heading>
+        <Heading as="h4">One API, many looks</Heading>
         <Text size="sm" style={{ color: 'var(--color-muted-foreground)' }}>
           Same props. The style changes shape, depth and type.
         </Text>
@@ -145,7 +145,7 @@ const meta: Meta<typeof StyleMatrix> = {
         component:
           'Polaris has three independent axes: theme (light/dark), style and accent. ' +
           'A style only sets `--style-*` CSS variables via `applyStyle(style, element)`, ' +
-          'so the same components take five looks without new props. ' +
+          'so the same components take every look without new props. ' +
           'Use the Style and Accent toolbars to switch every story.'
       }
     }

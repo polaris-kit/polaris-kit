@@ -28,7 +28,9 @@ const preview: Preview = {
           { value: 'soft', title: 'Soft' },
           { value: 'brutal', title: 'Brutal' },
           { value: 'glass', title: 'Glass' },
-          { value: 'app', title: 'App' }
+          { value: 'app', title: 'App' },
+          { value: 'editorial', title: 'Editorial' },
+          { value: 'block', title: 'Block' }
         ],
         dynamicTitle: true
       }
@@ -42,7 +44,8 @@ const preview: Preview = {
         items: [
           { value: 'blue', title: 'Blue' },
           { value: 'green', title: 'Green' },
-          { value: 'ink', title: 'Ink' }
+          { value: 'ink', title: 'Ink' },
+          { value: 'olive', title: 'Olive' }
         ],
         dynamicTitle: true
       }

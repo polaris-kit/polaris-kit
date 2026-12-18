@@ -9,7 +9,7 @@
   gap: var(--space-2);
 
   font-family: var(--style-font-label, var(--font-family-sans, sans-serif));
-  font-weight: 600;
+  font-weight: var(--style-label-weight, 600);
   text-transform: var(--style-label-transform, none);
   letter-spacing: var(--style-label-tracking, 0);
 
@@ -105,8 +105,16 @@
 
 .outline {
   background: var(--style-outline-fill, transparent);
-  border-color: var(--button-border);
-  color: var(--button-border);
+  border-color: color-mix(
+    in srgb,
+    var(--button-border) var(--style-outline-stroke-strength, 100%),
+    transparent
+  );
+  color: color-mix(
+    in srgb,
+    var(--button-border) var(--style-outline-tint, 100%),
+    var(--color-foreground)
+  );
   box-shadow: var(--style-shadow-outline, none);
 }
 
@@ -132,13 +140,13 @@
 .sm {
   height: var(--style-control-height-sm, 2rem);
   padding: 0 var(--space-3);
-  font-size: var(--style-control-text, var(--font-size-sm));
+  font-size: var(--style-label-size, var(--font-size-sm));
 }
 
 .md {
   height: var(--style-control-height-md, 2.5rem);
   padding: 0 var(--space-4);
-  font-size: var(--style-control-text, var(--font-size-sm));
+  font-size: var(--style-label-size, var(--font-size-sm));
 }
 
 .lg {

@@ -21,5 +21,6 @@ export const appStyle = createStyle('app', {
   controlHeightSm: '1.75rem',
   controlHeightMd: '2rem',
   controlHeightLg: '2.5rem',
-  controlText: '0.8125rem'
+  controlText: '0.8125rem',
+  labelSize: '0.8125rem'
 })

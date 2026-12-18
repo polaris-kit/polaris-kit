@@ -25,10 +25,12 @@ export {
   softStyle,
   brutalStyle,
   glassStyle,
-  appStyle
+  appStyle,
+  editorialStyle,
+  blockStyle
 } from './styles'
 
-export { accents, blueAccent, greenAccent, inkAccent } from './accents'
+export { accents, blueAccent, greenAccent, inkAccent, oliveAccent } from './accents'
 
 /* ---------------------------------- */
 /* Theme engine */

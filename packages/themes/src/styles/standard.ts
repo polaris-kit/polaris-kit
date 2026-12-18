@@ -12,6 +12,9 @@ export const standardStyle = {
     fontLabel: 'var(--font-family-sans)',
     displayWeight: '700',
     displayTracking: '-0.025em',
+    displayTransform: 'none',
+    labelWeight: '600',
+    labelSize: 'var(--font-size-sm)',
     labelTransform: 'none',
     labelTracking: '0',
 
@@ -31,6 +34,8 @@ export const standardStyle = {
     fieldFill: 'transparent',
     fieldBlur: '0px',
     outlineFill: 'transparent',
+    outlineStrokeStrength: '100%',
+    outlineTint: '100%',
 
     shadowControl: 'var(--shadow-md)',
     shadowControlHover: 'var(--shadow-lg)',

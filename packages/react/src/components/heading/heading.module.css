@@ -4,6 +4,7 @@
   color: var(--color-foreground, #0f172a);
   font-weight: var(--style-display-weight, 700);
   letter-spacing: var(--style-display-tracking, -0.025em);
+  text-transform: var(--style-display-transform, none);
 }
 
 /* Sizes */

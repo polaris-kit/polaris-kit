@@ -8,7 +8,7 @@
  * Components only read the `--style-*` CSS variables produced from these
  * tokens; they never check a style's name.
  */
-export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'app'
+export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'app' | 'editorial' | 'block'
 
 export interface StyleTokens {
   /* Typography */
@@ -17,6 +17,10 @@ export interface StyleTokens {
   fontLabel: string
   displayWeight: string
   displayTracking: string
+  displayTransform: string
+  labelWeight: string
+  /** Button label size (sm and md); fields use controlText. */
+  labelSize: string
   labelTransform: string
   labelTracking: string
 
@@ -39,6 +43,10 @@ export interface StyleTokens {
   fieldFill: string
   fieldBlur: string
   outlineFill: string
+  /** How much of the button color the outline border keeps (0% hides it). */
+  outlineStrokeStrength: string
+  /** How much of the button color the outline label keeps (0% = foreground). */
+  outlineTint: string
 
   /* Depth & interaction */
   shadowControl: string

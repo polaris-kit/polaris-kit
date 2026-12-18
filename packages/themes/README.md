@@ -28,11 +28,11 @@ applyTheme(lightTheme)
 
 Polaris has three independent axes. Any combination works:
 
-| Axis   | Values                                           | Applied with  | Changes                                                           |
-| ------ | ------------------------------------------------ | ------------- | ----------------------------------------------------------------- |
-| Theme  | `light` · `dark`                                 | `applyTheme`  | `--color-*`                                                       |
-| Style  | `standard` · `soft` · `brutal` · `glass` · `app` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
-| Accent | `blue` · `green` · `ink`                         | `applyAccent` | `--color-primary*`                                                |
+| Axis   | Values                                                                   | Applied with  | Changes                                                           |
+| ------ | ------------------------------------------------------------------------ | ------------- | ----------------------------------------------------------------- |
+| Theme  | `light` · `dark`                                                         | `applyTheme`  | `--color-*`                                                       |
+| Style  | `standard` · `soft` · `brutal` · `glass` · `app` · `editorial` · `block` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
+| Accent | `blue` · `green` · `ink` · `olive`                                       | `applyAccent` | `--color-primary*`                                                |
 
 ```ts
 import {
@@ -54,7 +54,14 @@ applyStyle(styles.app)
 - Components read only `--style-*` variables, never a style name, so a new style needs no component changes.
 - `applyStyle(style, element)` works on any element: a subtree can use another style than the page. Apply theme and style to the same element, since `--style-*` values resolve against that element's colors.
 - `applyStyle` and `applyAccent` also set `data-style` / `data-accent` on the element, for your own CSS.
-- The brutal style uses `"Space Grotesk"` for headings; load the font in your app (it falls back to the sans family).
+- A style also picks the type: `editorial` pairs Lora (serif) headings with Space Grotesk and IBM Plex Mono, `block` uses Geist black uppercase, `brutal` uses Space Grotesk headings. Load those fonts in your app; each falls back to the `--font-family-*` stacks.
+
+| Project                     | Style       | Accent  |
+| --------------------------- | ----------- | ------- |
+| Products                    | `standard`  | `blue`  |
+| Portfolio (mateusneiva.com) | `editorial` | `olive` |
+| Softness                    | `block`     | `ink`   |
+| Licht launcher              | `app`       | `green` |
 
 Create your own style from the standard one:
 
@@ -73,8 +80,8 @@ applyStyle(pixel)
 ## Exports
 
 - `lightTheme`, `darkTheme` — built-in themes
-- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `appStyle` — built-in styles
-- `accents`, `blueAccent`, `greenAccent`, `inkAccent` — built-in accents
+- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `appStyle`, `editorialStyle`, `blockStyle` — built-in styles
+- `accents`, `blueAccent`, `greenAccent`, `inkAccent`, `oliveAccent` — built-in accents
 - `createTheme`, `applyTheme`, `applyFoundationTokens` — theme engine utilities
 - `createStyle`, `applyStyle`, `applyAccent` — style and accent utilities
 - `ThemeMode`, `Style`, `StyleName`, `StyleTokens`, `Accent`, `AccentName`, `AccentColors` — types

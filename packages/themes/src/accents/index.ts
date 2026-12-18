@@ -67,10 +67,34 @@ export const inkAccent = {
 } as const satisfies Accent
 
 /**
+ * Olive — the portfolio's accent (mateusneiva.com): olive on paper in
+ * light, lime on near-black in dark. Values are taken from the site; the
+ * token palette has no olive/lime scale.
+ */
+export const oliveAccent = {
+  name: 'olive',
+  modes: {
+    light: {
+      primary: '#415B16',
+      primaryHover: '#344A10',
+      primaryActive: '#2A3C0C',
+      primaryForeground: '#FAFCF4'
+    },
+    dark: {
+      primary: '#BEF264',
+      primaryHover: '#D9F99D',
+      primaryActive: '#A3E635',
+      primaryForeground: '#111210'
+    }
+  }
+} as const satisfies Accent
+
+/**
  * Every built-in accent, keyed by name.
  */
 export const accents: Record<AccentName, Accent> = {
   blue: blueAccent,
   green: greenAccent,
-  ink: inkAccent
+  ink: inkAccent,
+  olive: oliveAccent
 }

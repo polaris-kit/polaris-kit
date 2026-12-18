@@ -3,7 +3,7 @@ import type { ThemeMode } from './theme'
 /**
  * Accent axis: replaces the `primary` color family of the active theme.
  */
-export type AccentName = 'blue' | 'green' | 'ink'
+export type AccentName = 'blue' | 'green' | 'ink' | 'olive'
 
 export interface AccentColors {
   primary: string
