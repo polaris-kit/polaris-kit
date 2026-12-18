@@ -34,5 +34,7 @@ export const editorialStyle = createStyle('editorial', {
   press: 'none',
 
   controlHeightMd: '2.75rem',
+  controlPaddingMd: 'var(--space-5)',
+  controlPaddingLg: 'var(--space-6)',
   controlHeightLg: '3.25rem'
 })

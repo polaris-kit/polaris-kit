@@ -28,5 +28,8 @@ export const blockStyle = createStyle('block', {
   press: 'scale(0.98)',
 
   controlHeightMd: '2.75rem',
+  controlPaddingSm: 'var(--space-5)',
+  controlPaddingMd: 'var(--space-6)',
+  controlPaddingLg: 'var(--space-8)',
   labelSize: 'var(--font-size-xs)'
 })

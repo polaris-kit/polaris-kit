@@ -61,6 +61,10 @@ export interface StyleTokens {
   controlHeightSm: string
   controlHeightMd: string
   controlHeightLg: string
+  /** Horizontal padding of buttons per size. */
+  controlPaddingSm: string
+  controlPaddingMd: string
+  controlPaddingLg: string
   controlText: string
 }
 

@@ -16,7 +16,7 @@ export const standardStyle = {
     labelWeight: '600',
     labelSize: 'var(--font-size-sm)',
     labelTransform: 'none',
-    labelTracking: '0',
+    labelTracking: '0em',
 
     radiusControl: 'var(--radius-md)',
     radiusSurface: 'var(--radius-lg)',
@@ -48,6 +48,9 @@ export const standardStyle = {
     controlHeightSm: '2rem',
     controlHeightMd: '2.5rem',
     controlHeightLg: '3rem',
+    controlPaddingSm: 'var(--space-3)',
+    controlPaddingMd: 'var(--space-4)',
+    controlPaddingLg: 'var(--space-6)',
     controlText: 'var(--font-size-sm)'
   }
 } as const satisfies Style

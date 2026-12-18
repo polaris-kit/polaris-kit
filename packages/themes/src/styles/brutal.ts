@@ -28,6 +28,14 @@ export const brutalStyle = createStyle('brutal', {
   shadowOutline: '4px 4px 0 var(--color-foreground)',
   shadowSurface: '8px 8px 0 var(--color-foreground)',
   press: 'translate(3px, 3px)',
+
+  // Thick strokes and tracked mono caps need more room than standard.
+  controlHeightSm: '2.25rem',
+  controlHeightMd: '2.75rem',
+  controlHeightLg: '3.25rem',
+  controlPaddingSm: 'var(--space-4)',
+  controlPaddingMd: 'var(--space-6)',
+  controlPaddingLg: 'var(--space-8)',
   focusRing: '0 0 0 3px var(--color-background), 0 0 0 6px var(--style-focus-ring-color)',
   focusRingColor: 'var(--color-foreground)'
 })
