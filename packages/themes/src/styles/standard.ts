@@ -1,0 +1,48 @@
+import type { Style } from '../types'
+
+/**
+ * Standard — the default Polaris look, for products.
+ * Hairline strokes, small radii, soft elevation.
+ */
+export const standardStyle = {
+  name: 'standard',
+  tokens: {
+    fontBody: 'var(--font-family-sans)',
+    fontDisplay: 'var(--font-family-sans)',
+    fontLabel: 'var(--font-family-sans)',
+    displayWeight: '700',
+    displayTracking: '-0.025em',
+    labelTransform: 'none',
+    labelTracking: '0',
+
+    radiusControl: 'var(--radius-md)',
+    radiusSurface: 'var(--radius-lg)',
+    radiusCheck: 'var(--radius-sm)',
+    radiusSwitch: 'var(--radius-full)',
+
+    strokeWidth: '1px',
+    strokeColor: 'var(--color-border)',
+    strokeStrong: 'var(--color-border-hover)',
+    solidStroke: 'transparent',
+
+    surface: 'var(--color-card)',
+    surfaceBlur: '0px',
+    surfacePadding: 'var(--space-6)',
+    fieldFill: 'transparent',
+    fieldBlur: '0px',
+    outlineFill: 'transparent',
+
+    shadowControl: 'var(--shadow-md)',
+    shadowControlHover: 'var(--shadow-lg)',
+    shadowOutline: 'none',
+    shadowSurface: 'var(--shadow-sm)',
+    press: 'scale(0.97)',
+    focusRing: '0 0 0 2px var(--color-background), 0 0 0 4px var(--style-focus-ring-color)',
+    focusRingColor: 'var(--color-primary)',
+
+    controlHeightSm: '2rem',
+    controlHeightMd: '2.5rem',
+    controlHeightLg: '3rem',
+    controlText: 'var(--font-size-sm)'
+  }
+} as const satisfies Style

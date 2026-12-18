@@ -3,7 +3,7 @@
  * Themes Public API
  *
  * This package is responsible for:
- * - Providing light/dark themes
+ * - Providing light/dark themes, styles and accents
  * - Applying themes at runtime (CSS variables)
  * - Exposing theme engine utilities
  */
@@ -15,13 +15,37 @@
 export { darkTheme, lightTheme } from './themes'
 
 /* ---------------------------------- */
+/* Styles & accents */
+/* ---------------------------------- */
+
+export {
+  styles,
+  createStyle,
+  standardStyle,
+  softStyle,
+  brutalStyle,
+  glassStyle,
+  appStyle
+} from './styles'
+
+export { accents, blueAccent, greenAccent, inkAccent } from './accents'
+
+/* ---------------------------------- */
 /* Theme engine */
 /* ---------------------------------- */
 
-export { createTheme, applyTheme, applyFoundationTokens } from './engine'
+export { createTheme, applyTheme, applyFoundationTokens, applyStyle, applyAccent } from './engine'
 
 /* ---------------------------------- */
 /* Types */
 /* ---------------------------------- */
 
-export type { ThemeMode } from './types'
+export type {
+  ThemeMode,
+  Style,
+  StyleName,
+  StyleTokens,
+  Accent,
+  AccentName,
+  AccentColors
+} from './types'

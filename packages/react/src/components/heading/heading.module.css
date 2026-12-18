@@ -1,9 +1,9 @@
 .heading {
   margin: 0;
-  font-family: var(--font-sans, sans-serif);
+  font-family: var(--style-font-display, var(--font-family-sans, sans-serif));
   color: var(--color-foreground, #0f172a);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: var(--style-display-weight, 700);
+  letter-spacing: var(--style-display-tracking, -0.025em);
 }
 
 /* Sizes */

@@ -1,3 +1,5 @@
 export * from './createTheme'
 export * from './applyTheme'
 export * from './applyFoundationTokens'
+export * from './applyStyle'
+export * from './applyAccent'

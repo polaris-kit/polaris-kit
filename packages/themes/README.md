@@ -24,11 +24,60 @@ import { applyTheme, lightTheme, darkTheme, createTheme } from '@polaris-kit/the
 applyTheme(lightTheme)
 ```
 
+## Styles and accents
+
+Polaris has three independent axes. Any combination works:
+
+| Axis   | Values                                           | Applied with  | Changes                                                           |
+| ------ | ------------------------------------------------ | ------------- | ----------------------------------------------------------------- |
+| Theme  | `light` · `dark`                                 | `applyTheme`  | `--color-*`                                                       |
+| Style  | `standard` · `soft` · `brutal` · `glass` · `app` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
+| Accent | `blue` · `green` · `ink`                         | `applyAccent` | `--color-primary*`                                                |
+
+```ts
+import {
+  accents,
+  applyAccent,
+  applyFoundationTokens,
+  applyStyle,
+  applyTheme,
+  darkTheme,
+  styles
+} from '@polaris-kit/themes'
+
+applyFoundationTokens()
+applyTheme(darkTheme)
+applyAccent(accents.green, 'dark') // after applyTheme: it overrides the theme's primary
+applyStyle(styles.app)
+```
+
+- Components read only `--style-*` variables, never a style name, so a new style needs no component changes.
+- `applyStyle(style, element)` works on any element: a subtree can use another style than the page. Apply theme and style to the same element, since `--style-*` values resolve against that element's colors.
+- `applyStyle` and `applyAccent` also set `data-style` / `data-accent` on the element, for your own CSS.
+- The brutal style uses `"Space Grotesk"` for headings; load the font in your app (it falls back to the sans family).
+
+Create your own style from the standard one:
+
+```ts
+import { applyStyle, createStyle } from '@polaris-kit/themes'
+
+const pixel = createStyle('pixel', {
+  radiusControl: '0px',
+  radiusSurface: '0px',
+  strokeWidth: '2px'
+})
+
+applyStyle(pixel)
+```
+
 ## Exports
 
 - `lightTheme`, `darkTheme` — built-in themes
+- `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `appStyle` — built-in styles
+- `accents`, `blueAccent`, `greenAccent`, `inkAccent` — built-in accents
 - `createTheme`, `applyTheme`, `applyFoundationTokens` — theme engine utilities
-- `ThemeMode` — type
+- `createStyle`, `applyStyle`, `applyAccent` — style and accent utilities
+- `ThemeMode`, `Style`, `StyleName`, `StyleTokens`, `Accent`, `AccentName`, `AccentColors` — types
 
 ## Documentation
 

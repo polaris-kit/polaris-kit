@@ -1,6 +1,6 @@
 .text {
   margin: 0;
-  font-family: var(--font-sans, sans-serif);
+  font-family: var(--style-font-body, var(--font-family-sans, sans-serif));
   color: var(--color-foreground);
 }
 

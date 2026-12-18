@@ -16,15 +16,53 @@ const preview: Preview = {
           { value: 'dark', title: '🌑 Dark' }
         ]
       }
+    },
+    style: {
+      description: 'Visual style (shape, depth, stroke, display type)',
+      defaultValue: 'standard',
+      toolbar: {
+        title: 'Style',
+        icon: 'component',
+        items: [
+          { value: 'standard', title: 'Standard' },
+          { value: 'soft', title: 'Soft' },
+          { value: 'brutal', title: 'Brutal' },
+          { value: 'glass', title: 'Glass' },
+          { value: 'app', title: 'App' }
+        ],
+        dynamicTitle: true
+      }
+    },
+    accent: {
+      description: 'Accent (primary color family)',
+      defaultValue: 'blue',
+      toolbar: {
+        title: 'Accent',
+        icon: 'paintbrush',
+        items: [
+          { value: 'blue', title: 'Blue' },
+          { value: 'green', title: 'Green' },
+          { value: 'ink', title: 'Ink' }
+        ],
+        dynamicTitle: true
+      }
     }
   },
   initialGlobals: {
-    theme: 'dark'
+    theme: 'dark',
+    style: 'standard',
+    accent: 'blue'
   },
   parameters: {
     options: {
       storySort: {
-        order: ['Overview', ['Installation', 'Contributing'], 'Foundations', 'Components']
+        order: [
+          'Overview',
+          ['Installation', 'Contributing'],
+          'Foundations',
+          ['Styles'],
+          'Components'
+        ]
       }
     },
 

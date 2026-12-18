@@ -1,0 +1,62 @@
+/**
+ * Style axis.
+ *
+ * A style controls shape, depth, stroke and display typography. It is
+ * independent of the color theme (light/dark) and of the accent: any style
+ * works in any theme with any accent.
+ *
+ * Components only read the `--style-*` CSS variables produced from these
+ * tokens; they never check a style's name.
+ */
+export type StyleName = 'standard' | 'soft' | 'brutal' | 'glass' | 'app'
+
+export interface StyleTokens {
+  /* Typography */
+  fontBody: string
+  fontDisplay: string
+  fontLabel: string
+  displayWeight: string
+  displayTracking: string
+  labelTransform: string
+  labelTracking: string
+
+  /* Shape */
+  radiusControl: string
+  radiusSurface: string
+  radiusCheck: string
+  radiusSwitch: string
+
+  /* Stroke */
+  strokeWidth: string
+  strokeColor: string
+  strokeStrong: string
+  solidStroke: string
+
+  /* Surfaces & fields */
+  surface: string
+  surfaceBlur: string
+  surfacePadding: string
+  fieldFill: string
+  fieldBlur: string
+  outlineFill: string
+
+  /* Depth & interaction */
+  shadowControl: string
+  shadowControlHover: string
+  shadowOutline: string
+  shadowSurface: string
+  press: string
+  focusRing: string
+  focusRingColor: string
+
+  /* Density */
+  controlHeightSm: string
+  controlHeightMd: string
+  controlHeightLg: string
+  controlText: string
+}
+
+export interface Style {
+  name: string
+  tokens: StyleTokens
+}

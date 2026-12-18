@@ -15,7 +15,8 @@ const config: StorybookConfig = {
   stories: [
     '../../../packages/react/src/**/*.stories.@(ts|tsx)',
     '../../../packages/tokens/src/**/*.@(mdx)',
-    '../docs/**/*.@(mdx)'
+    '../docs/**/*.@(mdx)',
+    '../stories/**/*.stories.@(ts|tsx)'
   ],
   addons: [
     getAbsolutePath('@chromatic-com/storybook'),
