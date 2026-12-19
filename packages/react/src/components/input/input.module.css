@@ -9,8 +9,9 @@
   font-family: var(--style-font-body, var(--font-family-sans, sans-serif));
   font-size: var(--style-control-text, 0.875rem);
 
-  border: max(var(--style-stroke-width, 1px), 1px) solid
-    var(--style-stroke-strong, var(--color-border));
+  border-style: solid;
+  border-width: var(--style-field-border-width, max(var(--style-stroke-width, 1px), 1px));
+  border-color: var(--style-stroke-strong, var(--color-border));
   border-radius: var(--style-radius-control, var(--radius-md));
 
   color: var(--color-foreground);

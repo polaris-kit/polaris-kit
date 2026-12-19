@@ -31,5 +31,9 @@ export const blockStyle = createStyle('block', {
   controlPaddingSm: 'var(--space-5)',
   controlPaddingMd: 'var(--space-6)',
   controlPaddingLg: 'var(--space-8)',
-  labelSize: 'var(--font-size-xs)'
+  labelSize: 'var(--font-size-xs)',
+  fontMono: '"Geist Mono", var(--font-family-mono)',
+  eyebrowFont: 'Geist, var(--font-family-sans)',
+  eyebrowWeight: '700',
+  eyebrowTracking: '0.1em'
 })

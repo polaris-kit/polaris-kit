@@ -9,8 +9,9 @@
   min-height: 5rem;
   padding: 0.5rem 0.75rem;
 
-  border: max(var(--style-stroke-width, 1px), 1px) solid
-    var(--style-stroke-strong, var(--color-border));
+  border-style: solid;
+  border-width: var(--style-field-border-width, max(var(--style-stroke-width, 1px), 1px));
+  border-color: var(--style-stroke-strong, var(--color-border));
   border-radius: var(--style-radius-check, var(--radius-md));
 
   color: var(--color-foreground);

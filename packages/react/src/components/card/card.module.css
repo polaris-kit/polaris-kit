@@ -1,0 +1,47 @@
+.card {
+  display: block;
+  box-sizing: border-box;
+  padding: var(--style-surface-padding, var(--space-6));
+
+  color: var(--color-card-foreground);
+  font-family: var(--style-font-body, var(--font-family-sans, sans-serif));
+  text-decoration: none;
+
+  background: var(--style-surface, var(--color-card));
+  backdrop-filter: blur(var(--style-surface-blur, 0px));
+  border: var(--style-stroke-width, 1px) solid var(--style-stroke-color, var(--color-border));
+  border-radius: var(--style-radius-surface, var(--radius-lg));
+  box-shadow: var(--style-shadow-surface, var(--shadow-sm));
+
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.interactive {
+  cursor: pointer;
+  outline: none;
+}
+
+.interactive:hover {
+  border-color: var(--style-stroke-strong, var(--color-border-hover));
+}
+
+.interactive:focus-visible {
+  box-shadow: var(
+    --style-focus-ring,
+    0 0 0 2px var(--color-background),
+    0 0 0 4px var(--color-primary)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

@@ -15,6 +15,8 @@ export interface StyleTokens {
   fontBody: string
   fontDisplay: string
   fontLabel: string
+  /** Monospace family for tags and code-like labels. */
+  fontMono: string
   displayWeight: string
   displayTracking: string
   displayTransform: string
@@ -49,6 +51,15 @@ export interface StyleTokens {
   outlineTint: string
   /** Outline button background on hover. */
   outlineFillHover: string
+
+  /** Border widths of inputs and textareas (CSS `border-width`); `0 0 1px` draws only an underline. */
+  fieldBorderWidth: string
+
+  /* Eyebrow (small label above a heading) */
+  eyebrowFont: string
+  eyebrowWeight: string
+  eyebrowTracking: string
+  eyebrowColor: string
 
   /* Depth & interaction */
   shadowControl: string
