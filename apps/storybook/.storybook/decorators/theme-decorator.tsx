@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import { useGlobals } from 'storybook/preview-api'
 import type { Decorator } from '@storybook/react-vite'
 
@@ -25,7 +25,10 @@ interface PolarisGlobals {
 export const ThemeDecorator: Decorator = (Story) => {
   const [{ theme, style, accent }] = useGlobals() as [PolarisGlobals, unknown]
 
-  useEffect(() => {
+  // Layout effect, not effect: the variables must land before the first
+  // paint. Applied after it, every component transitions from the CSS
+  // fallbacks to the real values, and snapshots catch it mid-way.
+  useLayoutEffect(() => {
     const mode = theme?.endsWith('dark') ? 'dark' : 'light'
     const themes = {
       light: lightTheme,
