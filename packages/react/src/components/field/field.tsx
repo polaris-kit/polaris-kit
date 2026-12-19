@@ -24,7 +24,7 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(
     const autoId = React.useId()
     const id = children.props.id ?? `${autoId}-control`
     const messageId = `${autoId}-message`
-    const message = error ?? hint
+    const message = error || hint
 
     const control = React.cloneElement(children, {
       id,

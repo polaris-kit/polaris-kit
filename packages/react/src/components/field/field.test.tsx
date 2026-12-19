@@ -39,6 +39,18 @@ describe('Field', () => {
     expect(screen.queryByText('We only use it to reply.')).not.toBeInTheDocument()
   })
 
+  it.each([false, ''])('keeps showing the hint when error is %j', (error) => {
+    render(
+      <Field label="Email" hint="We only use it to reply." error={error}>
+        <Input />
+      </Field>
+    )
+    const input = screen.getByRole('textbox')
+
+    expect(input).not.toBeInvalid()
+    expect(input).toHaveAccessibleDescription('We only use it to reply.')
+  })
+
   it('marks the control required, with a marker hidden from assistive tech', () => {
     render(
       <Field label="Name" required>
