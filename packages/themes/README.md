@@ -30,7 +30,7 @@ Polaris has three independent axes. Any combination works:
 
 | Axis   | Values                                             | Applied with  | Changes                                                           |
 | ------ | -------------------------------------------------- | ------------- | ----------------------------------------------------------------- |
-| Theme  | `light` · `dark`                                   | `applyTheme`  | `--color-*`                                                       |
+| Theme  | `light` · `dark` · `paperLight` · `paperDark`      | `applyTheme`  | `--color-*`                                                       |
 | Style  | `standard` · `soft` · `brutal` · `glass` · `block` | `applyStyle`  | `--style-*`: radius, stroke, shadow, press, density, display type |
 | Accent | `blue` · `green` · `ink` · `olive`                 | `applyAccent` | `--color-primary*`                                                |
 
@@ -57,12 +57,12 @@ applyStyle(styles.brutal)
 - `applyStyle` and `applyAccent` also set `data-style` / `data-accent` on the element, for your own CSS.
 - A style also picks the type: `brutal` pairs Lora (serif) headings with Space Grotesk, `block` uses Geist black uppercase. Load those fonts in your app; each falls back to the `--font-family-*` stacks.
 
-| Project                     | Style      | Accent  |
-| --------------------------- | ---------- | ------- |
-| Products                    | `standard` | `blue`  |
-| Portfolio (mateusneiva.com) | `brutal`   | `olive` |
-| Softness                    | `block`    | `ink`   |
-| Licht launcher              | `standard` | `green` |
+| Project                     | Style                                            | Accent  |
+| --------------------------- | ------------------------------------------------ | ------- |
+| Products                    | `standard`                                       | `blue`  |
+| Portfolio (mateusneiva.com) | `brutal` on `paperLightTheme` / `paperDarkTheme` | `olive` |
+| Softness                    | `block`                                          | `ink`   |
+| Licht launcher              | `standard`                                       | `green` |
 
 Create your own style from the standard one:
 
@@ -81,6 +81,7 @@ applyStyle(pixel)
 ## Exports
 
 - `lightTheme`, `darkTheme` — built-in themes
+- `paperLightTheme`, `paperDarkTheme` — the warm off-white (and near-black) canvas of mateusneiva.com, with olive as primary
 - `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `blockStyle` — built-in styles
 - `accents`, `blueAccent`, `greenAccent`, `inkAccent`, `oliveAccent` — built-in accents
 - `createTheme`, `applyTheme`, `applyFoundationTokens` — theme engine utilities

@@ -12,7 +12,7 @@
 /* Themes */
 /* ---------------------------------- */
 
-export { darkTheme, lightTheme } from './themes'
+export { darkTheme, lightTheme, paperDarkTheme, paperLightTheme } from './themes'
 
 /* ---------------------------------- */
 /* Styles & accents */

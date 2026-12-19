@@ -13,7 +13,9 @@ const preview: Preview = {
         title: 'Theme',
         items: [
           { value: 'light', title: '🌞 Light' },
-          { value: 'dark', title: '🌑 Dark' }
+          { value: 'dark', title: '🌑 Dark' },
+          { value: 'paper-light', title: '📜 Paper light' },
+          { value: 'paper-dark', title: '📜 Paper dark' }
         ]
       }
     },
