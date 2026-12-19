@@ -1,18 +1,22 @@
 .textarea {
   display: flex;
+  box-sizing: border-box;
 
-  font-family: var(--font-sans, sans-serif);
-  font-size: 0.875rem;
+  font-family: var(--style-font-body, var(--font-family-sans, sans-serif));
+  font-size: var(--style-control-text, 0.875rem);
 
   width: 100%;
   min-height: 5rem;
   padding: 0.5rem 0.75rem;
 
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-style: solid;
+  border-width: var(--style-field-border-width, max(var(--style-stroke-width, 1px), 1px));
+  border-color: var(--style-stroke-strong, var(--color-border));
+  border-radius: var(--style-radius-check, var(--radius-md));
 
   color: var(--color-foreground);
-  background-color: transparent;
+  background-color: var(--style-field-fill, transparent);
+  backdrop-filter: blur(var(--style-field-blur, 0px));
 
   resize: vertical;
   outline: none;
@@ -24,11 +28,18 @@
 }
 
 .textarea:focus-visible {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px var(--color-primary);
+  border-color: var(--style-focus-ring-color, var(--color-primary));
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--style-focus-ring-color, var(--color-primary)) 35%, transparent);
 }
 
 .textarea:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea {
+    transition: none;
+  }
 }

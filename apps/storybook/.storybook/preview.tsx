@@ -13,18 +13,59 @@ const preview: Preview = {
         title: 'Theme',
         items: [
           { value: 'light', title: '🌞 Light' },
-          { value: 'dark', title: '🌑 Dark' }
+          { value: 'dark', title: '🌑 Dark' },
+          { value: 'paper-light', title: '📜 Paper light' },
+          { value: 'paper-dark', title: '📜 Paper dark' }
         ]
+      }
+    },
+    style: {
+      description: 'Visual style (shape, depth, stroke, display type)',
+      defaultValue: 'standard',
+      toolbar: {
+        title: 'Style',
+        icon: 'component',
+        items: [
+          { value: 'standard', title: 'Standard' },
+          { value: 'soft', title: 'Soft' },
+          { value: 'brutal', title: 'Brutal' },
+          { value: 'glass', title: 'Glass' },
+          { value: 'block', title: 'Block' }
+        ],
+        dynamicTitle: true
+      }
+    },
+    accent: {
+      description: 'Accent (primary color family)',
+      defaultValue: 'blue',
+      toolbar: {
+        title: 'Accent',
+        icon: 'paintbrush',
+        items: [
+          { value: 'blue', title: 'Blue' },
+          { value: 'green', title: 'Green' },
+          { value: 'ink', title: 'Ink' },
+          { value: 'olive', title: 'Olive' }
+        ],
+        dynamicTitle: true
       }
     }
   },
   initialGlobals: {
-    theme: 'dark'
+    theme: 'dark',
+    style: 'standard',
+    accent: 'blue'
   },
   parameters: {
     options: {
       storySort: {
-        order: ['Overview', ['Installation', 'Contributing'], 'Foundations', 'Components']
+        order: [
+          'Overview',
+          ['Installation', 'Contributing'],
+          'Foundations',
+          ['Styles'],
+          'Components'
+        ]
       }
     },
 

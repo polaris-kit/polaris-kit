@@ -1,0 +1,44 @@
+.link {
+  padding-bottom: 0.125em;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+
+  /* The underline is a 1px background, so it can grow from the left. */
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+
+  transition:
+    background-size 300ms var(--easing-standard, ease-out),
+    color var(--duration-fast) var(--easing-standard, ease-out);
+}
+
+.primary {
+  color: var(--color-primary);
+}
+
+.inherit {
+  color: inherit;
+}
+
+.always,
+.hover:hover,
+.hover:focus-visible {
+  background-size: 100% 1px;
+}
+
+.none {
+  background: none;
+}
+
+.link:focus-visible {
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--style-focus-ring-color, var(--color-primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

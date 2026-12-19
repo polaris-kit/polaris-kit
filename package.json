@@ -8,10 +8,11 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "check-types": "turbo run check-types",
-    "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build --filter=./packages/* && changeset publish",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "turbo run test --filter=./packages/*",
+    "changeset": "changeset"
   },
   "devDependencies": {
     "@changesets/cli": "2.31.0",

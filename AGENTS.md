@@ -1,0 +1,69 @@
+# AGENTS.md
+
+Project guide for coding agents working on Polaris. General working rules live in `CLAUDE.md`; this file covers how this repository is built.
+
+## What Polaris is
+
+A React UI library for personal projects (portfolio, Softness, the Licht launcher). Its differentiator is visual **style variants**: the same components render in different looks without changing their API.
+
+The look is set on three independent axes, all applied as CSS custom properties:
+
+| Axis   | Variables          | Applied with  | Values                                         |
+| ------ | ------------------ | ------------- | ---------------------------------------------- |
+| Theme  | `--color-*`        | `applyTheme`  | `light`, `dark`, `paperLight`, `paperDark`     |
+| Style  | `--style-*`        | `applyStyle`  | `standard`, `soft`, `brutal`, `glass`, `block` |
+| Accent | `--color-primary*` | `applyAccent` | `blue`, `green`, `ink`, `olive`                |
+
+`brutal` on the paper themes with the `olive` accent is the portfolio (mateusneiva.com) look.
+
+## Repository layout
+
+pnpm workspace with Turborepo:
+
+- `packages/tokens`: `@polaris-kit/tokens`, raw design tokens (colors, spacing, typography, radius, shadows, motion...).
+- `packages/themes`: `@polaris-kit/themes`, themes, styles, accents and the engine that writes them as CSS variables (`src/engine`).
+- `packages/react`: `@polaris-kit/react`, the components (`src/components/<name>/`).
+- `apps/storybook`: Storybook for all packages, with toolbars for theme, style and accent. Docs in `apps/storybook/docs` (see `contributing.mdx` for the branch and PR workflow).
+
+## Commands
+
+Run from the repository root. Node `>=24` and pnpm 9 (`packageManager` in `package.json`); do not use npm or yarn.
+
+```bash
+pnpm install
+pnpm build:packages   # build tokens, themes and react
+pnpm check-types      # tsc in every package
+pnpm lint             # oxlint
+pnpm test             # Vitest in every package
+pnpm build:storybook  # static Storybook
+pnpm changeset        # describe a change for release
+```
+
+`test` and `check-types` depend on the packages' builds through Turbo, so `@polaris-kit/react` tests use the built `@polaris-kit/themes`.
+
+## Conventions
+
+### Components (`packages/react/src/components/<name>/`)
+
+Each component folder has the same files:
+
+- `<name>.tsx`: the component, `React.forwardRef`, props exported as `<Name>Props`.
+- `<name>.module.css`: styles. Read `--style-*` and `--color-*` variables, with a fallback to the standard look when the style does not set one.
+- `<name>.stories.tsx`: Storybook stories, picked up by `apps/storybook`.
+- `<name>.test.tsx`: Vitest + Testing Library, testing behavior through roles and accessible names. Heading, Icon, Spinner and Text do not have one yet; new components must.
+- `index.ts`: re-exports; every component is also exported from `packages/react/src/index.ts`.
+
+Components add a global `polaris-<name>` class next to the module class, so consumers can target them.
+
+### Themes and styles
+
+- Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. Tests in `packages/themes/src/engine/engine.test.ts` enforce this, so a new key goes into all of them.
+- A `--color-*` used in component CSS must exist in the themes. The Button has a contract test for this (`button.colors.test.ts`).
+- Custom styles are built with `createStyle`; see `packages/themes/README.md`.
+
+### Tooling
+
+- Formatting with oxfmt and linting with oxlint, both run on staged files by husky + lint-staged.
+- Commit messages follow Conventional Commits, checked by commitlint.
+- Every user-facing change to a package needs a changeset (`pnpm changeset`). The three packages are versioned together (`fixed` in `.changeset/config.json`).
+- CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the package build; Chromatic publishes Storybook for each PR; `release.yml` versions and publishes from `main` with Changesets.

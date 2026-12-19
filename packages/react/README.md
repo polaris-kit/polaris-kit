@@ -33,11 +33,13 @@ export function App() {
 
 ## Components
 
-- `Button`
-- `Spinner`
-- `Icon`
-- `Text`
-- `Heading`
+- Actions: `Button`, `Link`
+- Text: `Heading`, `Text`, `Eyebrow`
+- Surfaces and labels: `Card`, `Tag`
+- Forms: `Field`, `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`
+- Feedback and media: `Spinner`, `Icon`
+
+Every component reads the active style (`--style-*`) from `@polaris-kit/themes`, so the same markup turns into the portfolio look with `applyTheme(paperLightTheme)`, `applyAccent(accents.olive, 'light')` and `applyStyle(styles.brutal)`.
 
 ## Documentation
 

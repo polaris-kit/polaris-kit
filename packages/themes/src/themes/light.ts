@@ -54,8 +54,14 @@ export const lightTheme = {
     /* ------------------------ */
 
     success: colors.green[600],
+    successHover: colors.green[700],
+    successForeground: colors.white,
     warning: colors.amber[500],
+    warningHover: colors.amber[600],
+    warningForeground: colors.zinc[950],
     danger: colors.red[600],
+    dangerHover: colors.red[700],
+    dangerForeground: colors.white,
     info: colors.blue[600],
 
     /* ------------------------ */

@@ -106,7 +106,7 @@ Every push to main:
 - `pnpm build:storybook` → build static Storybook
 - `pnpm lint` → run oxlint
 - `pnpm format` → run oxfmt
-- `pnpm test` → run tests
+- `pnpm test` → run the Vitest suites of the packages
 
 ---
 

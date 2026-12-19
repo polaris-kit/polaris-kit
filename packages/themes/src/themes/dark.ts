@@ -54,8 +54,14 @@ export const darkTheme = {
     /* ------------------------ */
 
     success: colors.green[400],
+    successHover: colors.green[300],
+    successForeground: colors.zinc[950],
     warning: colors.amber[400],
+    warningHover: colors.amber[300],
+    warningForeground: colors.zinc[950],
     danger: colors.red[500],
+    dangerHover: colors.red[400],
+    dangerForeground: colors.zinc[950],
     info: colors.blue[400],
 
     /* ------------------------ */

@@ -1,0 +1,21 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+
+  font-family: var(--style-eyebrow-font, var(--font-family-sans, sans-serif));
+  font-size: 0.75rem;
+  font-weight: var(--style-eyebrow-weight, 600);
+  line-height: 1rem;
+  letter-spacing: var(--style-eyebrow-tracking, 0.08em);
+  text-transform: uppercase;
+  color: var(--style-eyebrow-color, var(--color-muted-foreground));
+}
+
+.marker {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  background: currentColor;
+}
