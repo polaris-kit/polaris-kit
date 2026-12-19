@@ -30,5 +30,16 @@
         "max-lines-per-function": "off"
       }
     }
-  ]
+  ],
+  "settings": {
+    "jsx-a11y": {
+      "components": {
+        "Input": "input",
+        "Checkbox": "input",
+        "Radio": "input",
+        "Switch": "input",
+        "Textarea": "textarea"
+      }
+    }
+  }
 }
