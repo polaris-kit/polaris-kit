@@ -1,5 +1,9 @@
 # General rules
 
+Project-specific guidance (layout, commands, conventions) is in `AGENTS.md`:
+
+@AGENTS.md
+
 ## Language
 
 - Reply to me in Portuguese (pt-BR).
