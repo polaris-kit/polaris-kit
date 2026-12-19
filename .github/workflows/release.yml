@@ -30,9 +30,11 @@ jobs:
           cache: "pnpm"
           registry-url: "https://registry.npmjs.org"
 
-      # Trusted Publishing (OIDC) requires npm CLI >= 11.5.1
+      # Trusted Publishing (OIDC) requires npm CLI >= 11.5.1. Stay on npm 11:
+      # changeset publish passes --no-git-checks through pnpm to npm, and
+      # npm 12 rejects that unknown flag (EUNKNOWNCONFIG) instead of warning.
       - name: Upgrade npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@11
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
