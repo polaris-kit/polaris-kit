@@ -113,9 +113,10 @@
   transition: opacity var(--duration-fast) var(--easing-standard);
 }
 
+/* Hide the label visually but keep it in the accessibility tree, so the
+   busy button keeps its name. */
 .loading .content {
   opacity: 0;
-  visibility: hidden;
 }
 
 /* Letter-spacing also adds space after the last letter; pull it back so
