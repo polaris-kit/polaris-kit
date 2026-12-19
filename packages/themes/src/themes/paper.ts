@@ -43,8 +43,14 @@ export const paperLightTheme = {
 
     /* States */
     success: colors.green[700],
+    successHover: colors.green[800],
+    successForeground: '#FAFCF4',
     warning: colors.amber[600],
+    warningHover: colors.amber[700],
+    warningForeground: '#181B16',
     danger: colors.red[700],
+    dangerHover: colors.red[800],
+    dangerForeground: '#FAFCF4',
     info: colors.blue[700],
 
     /* Text helpers */
@@ -90,8 +96,14 @@ export const paperDarkTheme = {
 
     /* States */
     success: colors.green[400],
+    successHover: colors.green[300],
+    successForeground: '#111210',
     warning: colors.amber[400],
+    warningHover: colors.amber[300],
+    warningForeground: '#111210',
     danger: colors.red[300],
+    dangerHover: colors.red[200],
+    dangerForeground: '#111210',
     info: colors.blue[400],
 
     /* Text helpers */

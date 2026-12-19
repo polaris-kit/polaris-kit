@@ -175,7 +175,7 @@
   );
   color: color-mix(
     in srgb,
-    var(--button-border) var(--style-outline-tint, 100%),
+    var(--button-tint) var(--style-outline-tint, 100%),
     var(--color-foreground)
   );
   box-shadow: var(--style-shadow-outline, none);
@@ -191,11 +191,11 @@
 }
 
 .ghost {
-  color: var(--button-bg);
+  color: var(--button-tint);
 }
 
 .ghost:hover {
-  --button-fill: color-mix(in srgb, var(--button-bg), transparent 85%);
+  --button-fill: color-mix(in srgb, var(--button-tint), transparent 85%);
 }
 
 /* ------------------------ */
@@ -224,18 +224,35 @@
 /* Colors */
 /* ------------------------ */
 
+/*
+ * --button-bg / --button-bg-hover / --button-fg paint the solid variant.
+ * --button-border is the outline stroke; --button-tint is the text color of
+ * outline and ghost (it differs from the border only when the fill color is
+ * too light to read as text, as with secondary).
+ */
+
 .primary {
   --button-bg: var(--color-primary);
   --button-bg-hover: var(--color-primary-hover);
   --button-fg: var(--color-primary-foreground);
   --button-border: var(--color-primary);
+  --button-tint: var(--color-primary);
 }
 
 .secondary {
   --button-bg: var(--color-secondary);
   --button-bg-hover: var(--color-secondary-hover);
   --button-fg: var(--color-secondary-foreground);
-  --button-border: var(--color-secondary);
+  --button-border: var(--color-border-hover);
+  --button-tint: var(--color-secondary-foreground);
+}
+
+.neutral {
+  --button-bg: var(--color-foreground);
+  --button-bg-hover: color-mix(in srgb, var(--color-foreground) 85%, var(--color-background));
+  --button-fg: var(--color-background);
+  --button-border: var(--color-foreground);
+  --button-tint: var(--color-foreground);
 }
 
 .success {
@@ -243,6 +260,7 @@
   --button-bg-hover: var(--color-success-hover);
   --button-fg: var(--color-success-foreground);
   --button-border: var(--color-success);
+  --button-tint: var(--color-success);
 }
 
 .warning {
@@ -250,6 +268,7 @@
   --button-bg-hover: var(--color-warning-hover);
   --button-fg: var(--color-warning-foreground);
   --button-border: var(--color-warning);
+  --button-tint: var(--color-warning);
 }
 
 .danger {
@@ -257,6 +276,7 @@
   --button-bg-hover: var(--color-danger-hover);
   --button-fg: var(--color-danger-foreground);
   --button-border: var(--color-danger);
+  --button-tint: var(--color-danger);
 }
 
 @media (prefers-reduced-motion: reduce) {

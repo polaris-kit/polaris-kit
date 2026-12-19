@@ -94,3 +94,23 @@ export const WithArrow: Story = {
     endContent: <ArrowUpRight />
   }
 }
+
+const colors = ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger'] as const
+const variants = ['solid', 'outline', 'ghost'] as const
+
+/** Every `color` in every variant, to check contrast and hover per theme and style. */
+export const Colors: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {variants.map((variant) => (
+        <div key={variant} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          {colors.map((color) => (
+            <Button key={color} {...args} variant={variant} color={color}>
+              {color}
+            </Button>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
