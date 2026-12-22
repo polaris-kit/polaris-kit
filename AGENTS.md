@@ -50,7 +50,7 @@ Each component folder has the same files:
 - `<name>.tsx`: the component, `React.forwardRef`, props exported as `<Name>Props`.
 - `<name>.module.css`: styles. Read `--style-*` and `--color-*` variables, with a fallback to the standard look when the style does not set one.
 - `<name>.stories.tsx`: Storybook stories, picked up by `apps/storybook`.
-- `<name>.test.tsx`: Vitest + Testing Library, testing behavior through roles and accessible names. Heading, Icon, Spinner and Text do not have one yet; new components must.
+- `<name>.test.tsx`: Vitest + Testing Library, testing behavior through roles and accessible names. Every component has one; new components must too.
 - `index.ts`: re-exports; every component is also exported from `packages/react/src/index.ts`.
 
 Components add a global `polaris-<name>` class next to the module class, so consumers can target them.
