@@ -22,7 +22,10 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`
   },
   expect: {
-    toHaveScreenshot: { animations: 'disabled', caret: 'hide' }
+    // WebKit's anti-aliasing varies by a few pixels between runs of the same
+    // commit in the same image (5 pixels seen once in CI); a real visual
+    // change moves far more than 20.
+    toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixels: 20 }
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
