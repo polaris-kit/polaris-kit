@@ -64,7 +64,7 @@ polaris-kit/
 │   ├── tokens/             # @polaris-kit/tokens — design tokens
 │   └── themes/             # @polaris-kit/themes — theme engine
 ├── .changeset/             # Pending release notes
-└── .github/workflows/      # CI, Chromatic, Release
+└── .github/workflows/      # CI, visual tests, Pages, Release
 ```
 
 ## Development
@@ -114,7 +114,10 @@ git checkout -b feat/my-change`}
    - `refactor/` — internal change with no API shift
 
 3. Open a pull request against `main`. CI runs lint, typecheck and package
-   builds; Chromatic publishes a preview of Storybook for the PR.
+   builds, the unit tests and the story tests, and compares a screenshot of every
+   story in Chromium and WebKit. To accept a visual change, add the
+   `update-screenshots` label to the PR: CI regenerates the references and
+   commits them.
 
 Do **not** commit directly to `main` if branch protection is enabled.
 
@@ -158,8 +161,8 @@ release together on the same version.
 3. Merging that PR bumps versions, writes `CHANGELOG.md` files and publishes
    to **npmjs** (`@polaris-kit/*`).
 
-You need merge access (and the repo secrets `NPM_TOKEN` / Chromatic token on
-the Actions side) for the automated publish to succeed — contributors only
+You need merge access, and npm Trusted Publishing set up for the three
+packages, for the automated publish to succeed — contributors only
 need to add the changeset file in the feature PR.
 
 ## Adding a component
@@ -182,8 +185,8 @@ need to add the changeset file in the feature PR.
 ## Documentation
 
 - Story docs live in `apps/storybook/docs/` (MDX) and in package stories.
-- Live docs are published to Chromatic on every push to `main`:
-  [Storybook](https://main--6a6a03885409ae6257b04aac.chromatic.com)
+- Live docs are published to GitHub Pages on every push to `main`:
+  [Storybook](https://polaris-kit.github.io/polaris-kit/)
 
 ## License
 

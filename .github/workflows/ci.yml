@@ -75,6 +75,14 @@ jobs:
       - name: Build Storybook
         run: pnpm build:storybook
 
+      # The built Storybook, to browse a pull request's changes locally.
+      - name: Upload Storybook
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook
+          path: apps/storybook/storybook-static
+          retention-days: 14
+
       - name: Visual tests
         run: pnpm --filter polaris-storybook test:visual
 

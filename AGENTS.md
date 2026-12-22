@@ -66,4 +66,4 @@ Components add a global `polaris-<name>` class next to the module class, so cons
 - Formatting with oxfmt and linting with oxlint, both run on staged files by husky + lint-staged.
 - Commit messages follow Conventional Commits, checked by commitlint.
 - Every user-facing change to a package needs a changeset (`pnpm changeset`). The three packages are versioned together (`fixed` in `.changeset/config.json`).
-- CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the package build; Chromatic publishes Storybook for each PR; `release.yml` versions and publishes from `main` with Changesets.
+- CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the package build, the story tests in Chromium and WebKit and the visual tests (`pnpm --filter polaris-storybook test:visual`, references in `apps/storybook/visual/__screenshots__`; add the `update-screenshots` label to a PR to regenerate them); `pages.yml` publishes Storybook to GitHub Pages from `main`; `release.yml` versions and publishes from `main` with Changesets.
