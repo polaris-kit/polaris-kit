@@ -12,14 +12,14 @@ releases reach npm.
 export function CodeTabs({ options, render, language = 'bash' }) {
   const [active, setActive] = useState(options[0])
 
-  return (
-    <div style={{ marginBottom: 24 }}>
-      <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
-        {options.map((option) => (
-          <button
-            key={option}
-            onClick={() => setActive(option)}
-            style={{
+return (
+<div style={{ marginBottom: 24 }}>
+<div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
+{options.map((option) => (
+<button
+key={option}
+onClick={() => setActive(option)}
+style={{
               fontSize: 12,
               padding: '6px 12px',
               borderRadius: 6,
@@ -32,15 +32,14 @@ export function CodeTabs({ options, render, language = 'bash' }) {
                 active === option ? 'var(--polaris-docs-card-bg)' : 'var(--polaris-docs-text)',
               cursor: 'pointer',
               fontWeight: active === option ? 600 : 400
-            }}
-          >
-            {option}
-          </button>
-        ))}
-      </div>
-      <Source dark={true} code={render(active)} language={language} />
-    </div>
-  )
+            }} >
+{option}
+</button>
+))}
+</div>
+<Source dark={true} code={render(active)} language={language} />
+</div>
+)
 }
 
 ## Requirements
@@ -50,8 +49,12 @@ export function CodeTabs({ options, render, language = 'bash' }) {
 
 Enable Corepack once, then install from the repo root:
 
-<Source dark language="bash" code={`corepack enable
-pnpm install`} />
+<Source
+  dark
+  language="bash"
+  code={`corepack enable
+pnpm install`}
+/>
 
 ## Project layout
 
@@ -64,7 +67,7 @@ polaris-kit/
 │   ├── tokens/             # @polaris-kit/tokens — design tokens
 │   └── themes/             # @polaris-kit/themes — theme engine
 ├── .changeset/             # Pending release notes
-└── .github/workflows/      # CI, Chromatic, Release
+└── .github/workflows/      # CI, visual tests, Pages, Release
 ```
 
 ## Development
@@ -75,21 +78,17 @@ Start Storybook and package watchers:
 
 Or open only the docs app:
 
-<Source
-  dark
-  language="bash"
-  code={`pnpm --filter polaris-storybook dev`}
-/>
+<Source dark language="bash" code={`pnpm --filter polaris-storybook dev`} />
 
 Useful scripts from the root:
 
-| Script | What it does |
-| --- | --- |
-| `pnpm lint` | Oxlint across the repo |
-| `pnpm check-types` | Typecheck (builds workspace deps first) |
-| `pnpm build:packages` | Build publishable packages |
-| `pnpm build:storybook` | Static Storybook build |
-| `pnpm changeset` | Create a changeset for your PR |
+| Script                 | What it does                            |
+| ---------------------- | --------------------------------------- |
+| `pnpm lint`            | Oxlint across the repo                  |
+| `pnpm check-types`     | Typecheck (builds workspace deps first) |
+| `pnpm build:packages`  | Build publishable packages              |
+| `pnpm build:storybook` | Static Storybook build                  |
+| `pnpm changeset`       | Create a changeset for your PR          |
 
 ## Branch workflow
 
@@ -114,7 +113,10 @@ git checkout -b feat/my-change`}
    - `refactor/` — internal change with no API shift
 
 3. Open a pull request against `main`. CI runs lint, typecheck and package
-   builds; Chromatic publishes a preview of Storybook for the PR.
+   builds, the unit tests and the story tests, and compares a screenshot of every
+   story in Chromium and WebKit. To accept a visual change, add the
+   `update-screenshots` label to the PR: CI regenerates the references and
+   commits them.
 
 Do **not** commit directly to `main` if branch protection is enabled.
 
@@ -158,8 +160,8 @@ release together on the same version.
 3. Merging that PR bumps versions, writes `CHANGELOG.md` files and publishes
    to **npmjs** (`@polaris-kit/*`).
 
-You need merge access (and the repo secrets `NPM_TOKEN` / Chromatic token on
-the Actions side) for the automated publish to succeed — contributors only
+You need merge access, and npm Trusted Publishing set up for the three
+packages, for the automated publish to succeed — contributors only
 need to add the changeset file in the feature PR.
 
 ## Adding a component
@@ -182,8 +184,8 @@ need to add the changeset file in the feature PR.
 ## Documentation
 
 - Story docs live in `apps/storybook/docs/` (MDX) and in package stories.
-- Live docs are published to Chromatic on every push to `main`:
-  [Storybook](https://main--6a6a03885409ae6257b04aac.chromatic.com)
+- Live docs are published to GitHub Pages on every push to `main`:
+  [Storybook](https://polaris-kit.github.io/polaris-kit/)
 
 ## License
 

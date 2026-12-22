@@ -4,9 +4,9 @@ Theme engine and ready-to-use light/dark themes for **Polaris UI**. Maps [`@pola
 
 [![npm version](https://img.shields.io/npm/v/@polaris-kit/themes.svg)](https://www.npmjs.com/package/@polaris-kit/themes)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Storybook](https://img.shields.io/badge/storybook-docs-ff4785.svg)](https://main--6a6a03885409ae6257b04aac.chromatic.com)
+[![Storybook](https://img.shields.io/badge/storybook-docs-ff4785.svg)](https://polaris-kit.github.io/polaris-kit/)
 
-📚 **[Live documentation (Storybook)](https://main--6a6a03885409ae6257b04aac.chromatic.com)**
+📚 **[Live documentation (Storybook)](https://polaris-kit.github.io/polaris-kit/)**
 
 ## Installation
 
@@ -90,7 +90,7 @@ applyStyle(pixel)
 
 ## Documentation
 
-See theming and foundations in the [Storybook](https://main--6a6a03885409ae6257b04aac.chromatic.com).
+See theming and foundations in the [Storybook](https://polaris-kit.github.io/polaris-kit/).
 
 ## License
 

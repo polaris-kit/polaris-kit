@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 [![Monorepo](https://img.shields.io/badge/monorepo-turborepo-black.svg)](https://turbo.build/repo)
-[![Chromatic](https://img.shields.io/badge/storybook-chromatic-ff4785.svg)](https://main--6a6a03885409ae6257b04aac.chromatic.com)
+[![Storybook](https://img.shields.io/badge/storybook-docs-ff4785.svg)](https://polaris-kit.github.io/polaris-kit/)
 
 ---
 
@@ -12,7 +12,7 @@ A modern, composable and accessible React component library built for scalabilit
 
 > Built with a monorepo architecture using Turborepo, pnpm and Changesets.
 >
-> 📚 [Live documentation (Storybook)](https://main--6a6a03885409ae6257b04aac.chromatic.com)
+> 📚 [Live documentation (Storybook)](https://polaris-kit.github.io/polaris-kit/)
 
 ---
 
@@ -60,9 +60,9 @@ Storybook (local docs):
 pnpm --filter polaris-storybook dev
 ```
 
-Documentation is published automatically to **Chromatic** on every push to `main`:
+Documentation is published automatically to **GitHub Pages** on every push to `main`:
 
-**→ [https://main--6a6a03885409ae6257b04aac.chromatic.com](https://main--6a6a03885409ae6257b04aac.chromatic.com)**
+**→ [https://polaris-kit.github.io/polaris-kit/](https://polaris-kit.github.io/polaris-kit/)**
 
 ---
 
@@ -93,7 +93,7 @@ Every push to main:
 - Lint
 - Typecheck
 - Build packages
-- Publish Storybook (Chromatic)
+- Publish Storybook (GitHub Pages)
 - Release (Changesets)
 
 ---
