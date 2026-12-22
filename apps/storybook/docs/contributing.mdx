@@ -12,14 +12,14 @@ releases reach npm.
 export function CodeTabs({ options, render, language = 'bash' }) {
   const [active, setActive] = useState(options[0])
 
-return (
-<div style={{ marginBottom: 24 }}>
-<div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
-{options.map((option) => (
-<button
-key={option}
-onClick={() => setActive(option)}
-style={{
+  return (
+    <div style={{ marginBottom: 24 }}>
+      <div style={{ display: 'flex', gap: 4, marginBottom: 8 }}>
+        {options.map((option) => (
+          <button
+            key={option}
+            onClick={() => setActive(option)}
+            style={{
               fontSize: 12,
               padding: '6px 12px',
               borderRadius: 6,
@@ -32,14 +32,15 @@ style={{
                 active === option ? 'var(--polaris-docs-card-bg)' : 'var(--polaris-docs-text)',
               cursor: 'pointer',
               fontWeight: active === option ? 600 : 400
-            }} >
-{option}
-</button>
-))}
-</div>
-<Source dark={true} code={render(active)} language={language} />
-</div>
-)
+            }}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      <Source dark={true} code={render(active)} language={language} />
+    </div>
+  )
 }
 
 ## Requirements
@@ -49,12 +50,8 @@ style={{
 
 Enable Corepack once, then install from the repo root:
 
-<Source
-  dark
-  language="bash"
-  code={`corepack enable
-pnpm install`}
-/>
+<Source dark language="bash" code={`corepack enable
+pnpm install`} />
 
 ## Project layout
 
@@ -78,17 +75,21 @@ Start Storybook and package watchers:
 
 Or open only the docs app:
 
-<Source dark language="bash" code={`pnpm --filter polaris-storybook dev`} />
+<Source
+  dark
+  language="bash"
+  code={`pnpm --filter polaris-storybook dev`}
+/>
 
 Useful scripts from the root:
 
-| Script                 | What it does                            |
-| ---------------------- | --------------------------------------- |
-| `pnpm lint`            | Oxlint across the repo                  |
-| `pnpm check-types`     | Typecheck (builds workspace deps first) |
-| `pnpm build:packages`  | Build publishable packages              |
-| `pnpm build:storybook` | Static Storybook build                  |
-| `pnpm changeset`       | Create a changeset for your PR          |
+| Script | What it does |
+| --- | --- |
+| `pnpm lint` | Oxlint across the repo |
+| `pnpm check-types` | Typecheck (builds workspace deps first) |
+| `pnpm build:packages` | Build publishable packages |
+| `pnpm build:storybook` | Static Storybook build |
+| `pnpm changeset` | Create a changeset for your PR |
 
 ## Branch workflow
 
