@@ -45,3 +45,45 @@ jobs:
 
       - name: Test stories in Chromium and WebKit
         run: pnpm --filter polaris-storybook test
+
+  # Screenshot comparison of every story. Runs inside the official Playwright
+  # image so fonts and anti-aliasing match the committed references.
+  visual:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build:packages
+
+      - name: Build Storybook
+        run: pnpm build:storybook
+
+      - name: Visual tests
+        run: pnpm --filter polaris-storybook test:visual
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: |
+            apps/storybook/playwright-report
+            apps/storybook/test-results
+          retention-days: 14
