@@ -41,9 +41,10 @@ export function CodeTabs({ options, render, language = 'bash' }) {
 
 ## Package manager
 
-Installs `@polaris-kit/react` along with its required peer dependencies
-(`@polaris-kit/themes`, `@polaris-kit/tokens`), which the package manager
-resolves automatically as transitive dependencies.
+Installs `@polaris-kit/react`, which brings `@polaris-kit/themes` and
+`@polaris-kit/tokens` with it. Import the theme engine from
+`@polaris-kit/react/themes`: package managers such as pnpm don't let an app
+import a package it doesn't list itself.
 
 <CodeTabs
   options={['npm', 'yarn', 'pnpm']}
@@ -60,17 +61,15 @@ resolves automatically as transitive dependencies.
   }}
 />
 
-**Peer dependencies:** requires `react` and `react-dom` ^18 (or the range
-your package actually targets — confirm this against `react`'s
-`peerDependencies` before publishing this page, the value above is
-assumed, not confirmed).
+**Peer dependencies:** `react` and `react-dom` 18 or newer.
 
 ## Framework setup
 
 Installation is identical across frameworks — what differs is *where* the
-theme gets initialized. Every consumer needs to call
-`applyFoundationTokens()` once, then `applyTheme()` with the desired theme
-object, before any Polaris component renders.
+theme gets initialized. Every consumer needs to import
+`@polaris-kit/react/styles.css` once and call `applyFoundationTokens()`, then
+`applyTheme()` with the desired theme object, before any Polaris component
+renders.
 
 <CodeTabs
   options={['Vite',  'React (CRA / plain)', 'Next.js (App Router)',]}
@@ -80,7 +79,8 @@ object, before any Polaris component renders.
       case 'Vite':
         return `// src/main.tsx
 import { createRoot } from 'react-dom/client'
-import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/themes'
+import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/react/themes'
+import '@polaris-kit/react/styles.css'
 import App from './App'
 
 applyFoundationTokens()
@@ -91,7 +91,7 @@ createRoot(document.getElementById('root')!).render(<App />)`
         return `// app/theme-init.ts
 'use client'
 import { useEffect } from 'react'
-import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/themes'
+import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/react/themes'
 
 export function ThemeInit() {
   useEffect(() => {
@@ -103,6 +103,7 @@ export function ThemeInit() {
 }
 
 // app/layout.tsx
+import '@polaris-kit/react/styles.css'
 import { ThemeInit } from './theme-init'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -118,7 +119,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       case 'React (CRA / plain)':
         return `// src/index.tsx
 import { createRoot } from 'react-dom/client'
-import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/themes'
+import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/react/themes'
+import '@polaris-kit/react/styles.css'
 import App from './App'
 
 applyFoundationTokens()
