@@ -14,18 +14,35 @@ import {
   type ThemeName
 } from '@polaris-kit/themes'
 
-export interface PolarisProviderProps {
-  /** A built-in theme name or a theme of your own. Defaults to `light`. */
-  theme?: ThemeName | Theme
+interface PolarisProviderBaseProps {
   /** A built-in style name or one made with `createStyle`. Defaults to `standard`. */
   look?: StyleName | Style
-  /** Replaces the theme's primary color. */
-  accent?: AccentName | Accent
-  /** Mode of the accent. Defaults to the theme's `mode`; needed for a theme of your own without one. */
-  mode?: ThemeMode
   /** Nonce for the `<style>` tag, for a Content Security Policy. */
   nonce?: string
   children?: ReactNode
+}
+
+/**
+ * `theme` is a built-in theme name or a theme of your own, `light` by
+ * default. `accent` replaces the theme's primary color, in the theme's
+ * `mode`; a theme of your own without one needs `mode` for an accent.
+ */
+type PolarisProviderThemeProps =
+  | { theme?: ThemeName | Theme; accent?: undefined; mode?: ThemeMode }
+  | {
+      theme?: ThemeName | (Theme & { mode: ThemeMode })
+      accent: AccentName | Accent
+      mode?: ThemeMode
+    }
+  | { theme: Theme; accent: AccentName | Accent; mode: ThemeMode }
+
+export type PolarisProviderProps = PolarisProviderBaseProps & PolarisProviderThemeProps
+
+function byName<T>(map: Record<string, T>, name: string, kind: string): T {
+  if (!Object.hasOwn(map, name)) {
+    throw new Error(`[Polaris] Unknown ${kind} provided to PolarisProvider: ${name}`)
+  }
+  return map[name]
 }
 
 /**
@@ -36,20 +53,25 @@ export interface PolarisProviderProps {
  * provider, at the root of the app; for a section with another style, call
  * `applyStyle` on its element.
  */
-export function PolarisProvider({
-  theme = 'light',
-  look = 'standard',
-  accent,
-  mode,
-  nonce,
-  children
-}: PolarisProviderProps) {
-  const css = getThemeCss({
-    theme: typeof theme === 'string' ? themes[theme] : theme,
-    style: typeof look === 'string' ? styles[look] : look,
-    accent: typeof accent === 'string' ? accents[accent] : accent,
-    mode
-  })
+export function PolarisProvider(props: PolarisProviderProps) {
+  const { theme = 'light', look = 'standard', mode, nonce, children } = props
+  const themeValue = typeof theme === 'string' ? byName(themes, theme, 'theme') : theme
+  const style = typeof look === 'string' ? byName(styles, look, 'look') : look
+  const accent =
+    typeof props.accent === 'string' ? byName(accents, props.accent, 'accent') : props.accent
+  const accentMode = mode ?? themeValue.mode
+
+  if (accent && !accentMode) {
+    throw new Error(
+      '[Polaris] Invalid accent or mode provided to PolarisProvider: a theme without a mode needs one for an accent'
+    )
+  }
+
+  const css = getThemeCss(
+    accent && accentMode
+      ? { theme: themeValue, style, accent, mode: accentMode }
+      : { theme: themeValue, style, mode }
+  )
 
   return (
     <>
