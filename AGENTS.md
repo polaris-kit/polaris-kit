@@ -55,9 +55,13 @@ Each component folder has the same files:
 
 Components add a global `polaris-<name>` class next to the module class, so consumers can target them.
 
+### Providers (`packages/react/src/provider/`)
+
+Providers render no element of their own, so they have no `forwardRef`, CSS module or stories. They keep the same `<name>.tsx`, `<name>.test.tsx` and `index.ts` files and are exported from `packages/react/src/index.ts`. `PolarisProvider` renders the output of `getThemeCss` in a `<style>` tag on `:root` and uses no hooks, so it also works in React Server Components.
+
 ### Themes and styles
 
-- Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. Tests in `packages/themes/src/engine/engine.test.ts` enforce this, so a new key goes into all of them.
+- Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. A built-in theme also sets its `mode` and is listed in `themes` (`packages/themes/src/themes/index.ts`). Tests in `packages/themes/src/engine/engine.test.ts` enforce this, so a new key goes into all of them.
 - A `--color-*` used in component CSS must exist in the themes. The Button has a contract test for this (`button.colors.test.ts`).
 - Custom styles are built with `createStyle`; see `packages/themes/README.md`.
 

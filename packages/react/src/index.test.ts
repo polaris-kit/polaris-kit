@@ -18,7 +18,8 @@ describe('package entry', () => {
     'Radio',
     'Switch',
     'Spinner',
-    'Icon'
+    'Icon',
+    'PolarisProvider'
   ])('exports %s', (name) => {
     expect(Polaris).toHaveProperty(name)
   })

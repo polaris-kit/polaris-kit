@@ -20,16 +20,22 @@ pnpm add @polaris-kit/react
 
 ## Usage
 
-Import the components and the stylesheet once at the root of your app:
+Import the stylesheet once and wrap your app in `PolarisProvider`:
 
 ```tsx
-import { Button } from '@polaris-kit/react'
+import { Button, PolarisProvider } from '@polaris-kit/react'
 import '@polaris-kit/react/styles.css'
 
 export function App() {
-  return <Button>Click me</Button>
+  return (
+    <PolarisProvider theme="paperLight" look="brutal" accent="olive">
+      <Button>Click me</Button>
+    </PolarisProvider>
+  )
 }
 ```
+
+`PolarisProvider` renders the theme, style and accent as CSS variables on `:root` in a `<style>` tag, so it works in server rendering (a Next.js Server Component included) without a first frame in the default look. `look` picks the style. It takes built-in names or your own `createTheme`/`createStyle` objects; the accent follows the theme's mode. Use one provider, at the root of the app.
 
 ## Components
 
@@ -41,7 +47,7 @@ export function App() {
 
 ## Themes
 
-The theme engine from `@polaris-kit/themes` comes with this package. Import it from `@polaris-kit/react/themes`:
+The theme engine from `@polaris-kit/themes` comes with this package, for what the provider doesn't cover, such as a section in another style. Import it from `@polaris-kit/react/themes`:
 
 ```ts
 import {
@@ -58,9 +64,12 @@ applyFoundationTokens()
 applyTheme(paperLightTheme)
 applyAccent(accents.olive, 'light')
 applyStyle(styles.brutal)
+
+// Only this section turns brutal.
+applyStyle(styles.brutal, document.querySelector('#hero')!)
 ```
 
-Every component reads the active style (`--style-*`), so the same markup turns into the portfolio look with the calls above.
+Every component reads the active style (`--style-*`), so the same markup turns into another look without changes.
 
 ## Documentation
 

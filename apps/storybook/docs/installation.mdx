@@ -65,11 +65,10 @@ import a package it doesn't list itself.
 
 ## Framework setup
 
-Installation is identical across frameworks — what differs is *where* the
-theme gets initialized. Every consumer needs to import
-`@polaris-kit/react/styles.css` once and call `applyFoundationTokens()`, then
-`applyTheme()` with the desired theme object, before any Polaris component
-renders.
+Import `@polaris-kit/react/styles.css` once and wrap the app in
+`PolarisProvider`. It renders the theme, style and accent as CSS variables on
+`:root`, in a `<style>` tag, so a server-rendered page paints with the theme
+from the first frame.
 
 <CodeTabs
   options={['Vite',  'React (CRA / plain)', 'Next.js (App Router)',]}
@@ -79,39 +78,27 @@ renders.
       case 'Vite':
         return `// src/main.tsx
 import { createRoot } from 'react-dom/client'
-import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/react/themes'
+import { PolarisProvider } from '@polaris-kit/react'
 import '@polaris-kit/react/styles.css'
 import App from './App'
 
-applyFoundationTokens()
-applyTheme(lightTheme)
-
-createRoot(document.getElementById('root')!).render(<App />)`
+createRoot(document.getElementById('root')!).render(
+  <PolarisProvider theme="light" look="standard">
+    <App />
+  </PolarisProvider>
+)`
       case 'Next.js (App Router)':
-        return `// app/theme-init.ts
-'use client'
-import { useEffect } from 'react'
-import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/react/themes'
-
-export function ThemeInit() {
-  useEffect(() => {
-    applyFoundationTokens()
-    applyTheme(lightTheme)
-  }, [])
-
-  return null
-}
-
-// app/layout.tsx
+        return `// app/layout.tsx (a Server Component, no 'use client' needed)
+import { PolarisProvider } from '@polaris-kit/react'
 import '@polaris-kit/react/styles.css'
-import { ThemeInit } from './theme-init'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <ThemeInit />
-        {children}
+        <PolarisProvider theme="paperLight" look="brutal" accent="olive">
+          {children}
+        </PolarisProvider>
       </body>
     </html>
   )
@@ -119,26 +106,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       case 'React (CRA / plain)':
         return `// src/index.tsx
 import { createRoot } from 'react-dom/client'
-import { applyFoundationTokens, applyTheme, lightTheme } from '@polaris-kit/react/themes'
+import { PolarisProvider } from '@polaris-kit/react'
 import '@polaris-kit/react/styles.css'
 import App from './App'
 
-applyFoundationTokens()
-applyTheme(lightTheme)
-
 const root = createRoot(document.getElementById('root')!)
-root.render(<App />)`
+root.render(
+  <PolarisProvider theme="light" look="standard">
+    <App />
+  </PolarisProvider>
+)`
     }
   }}
 />
 
-**Next.js note:** `applyTheme`/`applyFoundationTokens` mutate CSS custom
-properties on `document`, so they can't run during server rendering — the
-`'use client'` + `useEffect` wrapper above is there specifically to defer
-the call to the browser.
+`PolarisProvider` takes:
 
-> **Planned change:** a React Context-based `ThemeProvider` is planned for
-> a future release. Once it ships, this page should be rewritten around
-> it instead of the imperative `applyTheme()` calls above — a
-> Provider-based API is SSR-safe by construction, so the Next.js caveat
-> above would likely no longer apply.
+- `theme`: `light` (default), `dark`, `paperLight`, `paperDark`, or a theme of your own.
+- `look`: the style, `standard` (default), `soft`, `brutal`, `glass`, `block`, or one made with `createStyle`.
+- `accent`: `blue`, `green`, `ink` or `olive`, which replaces the theme's primary color. It follows the theme's mode; pass `mode` for a theme of your own that has none.
+- `nonce`: for a Content Security Policy that restricts inline styles.
+
+Use one provider, at the root of the app. To give a section of the page
+another style, call `applyStyle(styles.brutal, element)` from
+`@polaris-kit/react/themes` on its element.
