@@ -1,0 +1,32 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      # The visual tests run in mcr.microsoft.com/playwright:<version>, whose
+      # tag in ci.yml and update-screenshots.yml must match this version.
+      # Update all three together, then regenerate the screenshots.
+      - dependency-name: playwright
+      - dependency-name: '@playwright/test'
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns:
+          - '*'
