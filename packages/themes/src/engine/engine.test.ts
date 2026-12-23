@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { accents } from '../accents'
 import { createStyle, standardStyle, styles } from '../styles'
-import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme } from '../themes'
+import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme, themes } from '../themes'
 import { applyAccent } from './applyAccent'
 import { applyStyle } from './applyStyle'
 import { applyTheme } from './applyTheme'
@@ -67,6 +67,16 @@ describe('themes', () => {
     ['paper dark', paperDarkTheme]
   ])('%s defines the same colors as light', (_, theme) => {
     expect(new Set(Object.keys(theme.colors))).toEqual(keys)
+  })
+
+  it.each([
+    ['light', lightTheme, 'light'],
+    ['dark', darkTheme, 'dark'],
+    ['paperLight', paperLightTheme, 'light'],
+    ['paperDark', paperDarkTheme, 'dark']
+  ] as const)('themes.%s is the built-in theme, in %s mode', (name, theme, mode) => {
+    expect(themes[name]).toBe(theme)
+    expect(themes[name].mode).toBe(mode)
   })
 
   it('applyTheme writes --color-* variables', () => {

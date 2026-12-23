@@ -12,7 +12,7 @@
 /* Themes */
 /* ---------------------------------- */
 
-export { darkTheme, lightTheme, paperDarkTheme, paperLightTheme } from './themes'
+export { darkTheme, lightTheme, paperDarkTheme, paperLightTheme, themes } from './themes'
 
 /* ---------------------------------- */
 /* Styles & accents */
@@ -51,6 +51,7 @@ export type { ThemeCssOptions } from './engine'
 export type {
   Theme,
   ThemeMode,
+  ThemeName,
   Style,
   StyleName,
   StyleTokens,
