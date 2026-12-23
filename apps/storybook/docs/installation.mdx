@@ -130,3 +130,62 @@ root.render(
 Use one provider, at the root of the app. To give a section of the page
 another style, call `applyStyle(styles.brutal, element)` from
 `@polaris-kit/react/themes` on its element.
+
+## Dark mode
+
+Give `PolarisProvider` a `lightTheme` and a `darkTheme` instead of `theme`, and
+render `ColorModeScript` in `<head>`. The script runs before the page paints:
+it reads the mode the user chose, or the system's, and sets
+`data-color-mode` on `<html>`, so the page doesn't flash in the wrong mode.
+The accent follows the mode.
+
+<Source
+  dark={true}
+  language="tsx"
+  code={`// app/layout.tsx
+import { ColorModeScript, PolarisProvider } from '@polaris-kit/react'
+import '@polaris-kit/react/styles.css'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ColorModeScript />
+      </head>
+      <body>
+        <PolarisProvider lightTheme="paperLight" darkTheme="paperDark" look="brutal" accent="olive">
+          {children}
+        </PolarisProvider>
+      </body>
+    </html>
+  )
+}`}
+/>
+
+`suppressHydrationWarning` on `<html>` is needed because the script changes it
+before React hydrates.
+
+Switch the mode with `useColorMode`, in a client component:
+
+<Source
+  dark={true}
+  language="tsx"
+  code={`'use client'
+import { Button, useColorMode } from '@polaris-kit/react'
+
+export function ThemeToggle() {
+  const { resolvedMode, setMode } = useColorMode()
+
+  return (
+    <Button onClick={() => setMode(resolvedMode === 'dark' ? 'light' : 'dark')}>
+      {resolvedMode === 'dark' ? 'Light mode' : 'Dark mode'}
+    </Button>
+  )
+}`}
+/>
+
+- `mode` is `light`, `dark` or `system`; `resolvedMode` is what the page shows, and is `undefined` on the server.
+- `setMode('system')` follows the operating system, also when it changes.
+- The choice is stored in `localStorage` under `polaris-color-mode`. `ColorModeScript` and `useColorMode` both take `storageKey` and `defaultMode` (`system` by default); pass the same values to both.
+- Without JavaScript, the page follows `prefers-color-scheme`.
+- In an app rendered only in the browser (Vite, Tauri), React doesn't run `ColorModeScript`: `useColorMode` applies the stored mode when it mounts, so render it near the root.

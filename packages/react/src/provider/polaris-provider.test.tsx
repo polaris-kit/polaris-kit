@@ -1,12 +1,25 @@
-import { accents, createStyle, darkTheme, lightTheme, paperLightTheme } from '@polaris-kit/themes'
+import type { ComponentProps } from 'react'
+import {
+  accents,
+  createStyle,
+  darkTheme,
+  lightTheme,
+  paperDarkTheme,
+  paperLightTheme
+} from '@polaris-kit/themes'
 import { render, screen } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import { Button } from '../components/button'
-import { PolarisProvider } from './polaris-provider'
+import { PolarisProvider, type PolarisProviderProps } from './polaris-provider'
 
 const rootVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name)
+
+/** A wrapper typed from the component, as consumers write them. */
+function Wrapper(props: ComponentProps<typeof PolarisProvider>) {
+  return <PolarisProvider {...props} />
+}
 
 describe('PolarisProvider', () => {
   it('renders its children', () => {
@@ -76,5 +89,65 @@ describe('PolarisProvider', () => {
     expect(() => renderToString(<PolarisProvider theme={theme} accent="green" />)).toThrow(
       'Invalid accent or mode'
     )
+  })
+
+  describe('with a light and a dark theme', () => {
+    afterEach(() => document.documentElement.removeAttribute('data-color-mode'))
+
+    it('shows the light theme until the page is in dark mode', () => {
+      render(<PolarisProvider lightTheme="paperLight" darkTheme="paperDark" accent="olive" />)
+
+      expect(rootVar('--color-background')).toBe(paperLightTheme.colors.background)
+      expect(rootVar('--color-primary')).toBe(accents.olive.modes.light.primary)
+    })
+
+    it('switches to the dark theme and accent with data-color-mode', () => {
+      render(
+        <PolarisProvider
+          lightTheme="paperLight"
+          darkTheme="paperDark"
+          look="brutal"
+          accent="olive"
+        />
+      )
+      document.documentElement.setAttribute('data-color-mode', 'dark')
+
+      expect(rootVar('--color-background')).toBe(paperDarkTheme.colors.background)
+      expect(rootVar('--color-primary')).toBe(accents.olive.modes.dark.primary)
+      expect(rootVar('--style-hover-lift')).toBe('translate(-4px, -4px)')
+    })
+
+    it('follows prefers-color-scheme before data-color-mode is set', () => {
+      const html = renderToString(<PolarisProvider lightTheme="light" darkTheme="dark" />)
+
+      expect(html).toContain('@media (prefers-color-scheme: dark)')
+      expect(html).toContain(':root:not([data-color-mode])')
+    })
+
+    it('rejects a fixed theme together with the pair', () => {
+      const props = {
+        theme: 'light',
+        lightTheme: 'light',
+        darkTheme: 'dark'
+      } as unknown as PolarisProviderProps
+
+      expect(() => renderToString(<PolarisProvider {...props} />)).toThrow(
+        'either theme or lightTheme and darkTheme'
+      )
+    })
+
+    it('can be wrapped with the props type of the component', () => {
+      render(<Wrapper theme="dark" />)
+
+      expect(rootVar('--color-background')).toBe(darkTheme.colors.background)
+    })
+
+    it('rejects half of the pair', () => {
+      const props = { lightTheme: 'light' } as unknown as PolarisProviderProps
+
+      expect(() => renderToString(<PolarisProvider {...props} />)).toThrow(
+        'either theme or lightTheme and darkTheme'
+      )
+    })
   })
 })

@@ -19,7 +19,9 @@ describe('package entry', () => {
     'Switch',
     'Spinner',
     'Icon',
-    'PolarisProvider'
+    'PolarisProvider',
+    'ColorModeScript',
+    'useColorMode'
   ])('exports %s', (name) => {
     expect(Polaris).toHaveProperty(name)
   })
