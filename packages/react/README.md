@@ -39,7 +39,28 @@ export function App() {
 - Forms: `Field`, `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`
 - Feedback and media: `Spinner`, `Icon`
 
-Every component reads the active style (`--style-*`) from `@polaris-kit/themes`, so the same markup turns into the portfolio look with `applyTheme(paperLightTheme)`, `applyAccent(accents.olive, 'light')` and `applyStyle(styles.brutal)`.
+## Themes
+
+The theme engine from `@polaris-kit/themes` comes with this package. Import it from `@polaris-kit/react/themes`:
+
+```ts
+import {
+  accents,
+  applyAccent,
+  applyFoundationTokens,
+  applyStyle,
+  applyTheme,
+  paperLightTheme,
+  styles
+} from '@polaris-kit/react/themes'
+
+applyFoundationTokens()
+applyTheme(paperLightTheme)
+applyAccent(accents.olive, 'light')
+applyStyle(styles.brutal)
+```
+
+Every component reads the active style (`--style-*`), so the same markup turns into the portfolio look with the calls above.
 
 ## Documentation
 

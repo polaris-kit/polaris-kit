@@ -37,6 +37,11 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "import": "./dist/themes.mjs",
+      "require": "./dist/themes.js"
+    },
     "./styles.css": "./dist/index.css"
   },
   "publishConfig": {
@@ -51,10 +56,10 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@polaris-kit/themes": "workspace:*",
     "@radix-ui/react-slot": "1.5.4"
   },
   "devDependencies": {
-    "@polaris-kit/themes": "workspace:*",
     "@storybook/react": "11.1.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
