@@ -188,3 +188,4 @@ export function ThemeToggle() {
 - `setMode('system')` follows the operating system, also when it changes.
 - The choice is stored in `localStorage` under `polaris-color-mode`. `ColorModeScript` and `useColorMode` both take `storageKey` and `defaultMode` (`system` by default); pass the same values to both.
 - Without JavaScript, the page follows `prefers-color-scheme`.
+- In an app rendered only in the browser (Vite, Tauri), React doesn't run `ColorModeScript`: `useColorMode` applies the stored mode when it mounts, so render it near the root.

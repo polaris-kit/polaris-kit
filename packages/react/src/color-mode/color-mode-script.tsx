@@ -24,7 +24,12 @@ function toScriptLiteral(value: string) {
  * flash in the wrong mode. Render it in `<head>`.
  *
  * Reads the mode chosen with `useColorMode` from `localStorage`, or follows
- * the system, and writes it to `data-color-mode` and `color-scheme`.
+ * the system, and writes it to `data-color-mode` and `color-scheme`. While the
+ * mode is `system`, it keeps following the system as it changes.
+ *
+ * React runs this script only when it is rendered on the server. In an app
+ * rendered in the browser alone, `useColorMode` applies the stored mode when
+ * it mounts.
  */
 export function ColorModeScript({
   defaultMode = 'system',
@@ -36,15 +41,27 @@ export function ColorModeScript({
   }
 
   const code = `(function () {
-  try {
-    var mode = localStorage.getItem(${toScriptLiteral(storageKey)});
-    if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = ${toScriptLiteral(defaultMode)};
-    if (mode === 'system') mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute(${toScriptLiteral(colorModeAttribute)}, mode);
-    document.documentElement.style.colorScheme = mode;
-  } catch (error) {
-    // Storage can be blocked; without the attribute the CSS follows prefers-color-scheme.
+  var root = document.documentElement;
+  var query = '(prefers-color-scheme: dark)';
+  function read() {
+    var mode;
+    try {
+      mode = localStorage.getItem(${toScriptLiteral(storageKey)});
+    } catch (error) {
+      // Storage can be blocked; the default mode applies then.
+    }
+    return mode === 'light' || mode === 'dark' || mode === 'system' ? mode : ${toScriptLiteral(defaultMode)};
   }
+  function show() {
+    var mode = read();
+    if (mode === 'system') mode = matchMedia(query).matches ? 'dark' : 'light';
+    root.setAttribute(${toScriptLiteral(colorModeAttribute)}, mode);
+    root.style.colorScheme = mode;
+  }
+  show();
+  matchMedia(query).addEventListener('change', function () {
+    if (read() === 'system') show();
+  });
 })();`
 
   return <script nonce={nonce} dangerouslySetInnerHTML={{ __html: code }} />

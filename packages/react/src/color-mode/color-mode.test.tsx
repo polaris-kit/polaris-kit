@@ -1,6 +1,6 @@
 import { act, render, renderHook } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ColorModeScript } from './color-mode-script'
 import { useColorMode } from './use-color-mode'
@@ -51,8 +51,19 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.restoreAllMocks()
   localStorage.clear()
 })
+
+function throwBlocked(): never {
+  throw new DOMException('The operation is insecure.', 'SecurityError')
+}
+
+/** Makes `localStorage` throw, as it does when site data is blocked. */
+function blockStorage() {
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation(throwBlocked)
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(throwBlocked)
+}
 
 describe('ColorModeScript', () => {
   it('follows the system when nothing is stored', () => {
@@ -85,6 +96,32 @@ describe('ColorModeScript', () => {
     expect(html.dataset.colorMode).toBe('dark')
   })
 
+  it('follows the system as it changes while the mode is system', () => {
+    const system = mockSystemScheme('light')
+    runScript(<ColorModeScript />)
+
+    system.change('dark')
+
+    expect(html.dataset.colorMode).toBe('dark')
+  })
+
+  it('keeps a chosen mode when the system changes', () => {
+    const system = mockSystemScheme('light')
+    localStorage.setItem('polaris-color-mode', 'light')
+    runScript(<ColorModeScript />)
+
+    system.change('dark')
+
+    expect(html.dataset.colorMode).toBe('light')
+  })
+
+  it('uses the default mode when storage is blocked', () => {
+    blockStorage()
+    runScript(<ColorModeScript defaultMode="dark" />)
+
+    expect(html.dataset.colorMode).toBe('dark')
+  })
+
   it('cannot be closed early by the storage key', () => {
     const markup = renderToString(<ColorModeScript storageKey="</script><script>alert(1)" />)
 
@@ -111,6 +148,35 @@ describe('useColorMode', () => {
 
     expect(result.current.mode).toBe('dark')
     expect(result.current.resolvedMode).toBe('dark')
+  })
+
+  it('shows the stored mode when it mounts, without the script', () => {
+    mockSystemScheme('dark')
+    localStorage.setItem('polaris-color-mode', 'light')
+    renderHook(() => useColorMode())
+
+    expect(html.dataset.colorMode).toBe('light')
+    expect(html.style.colorScheme).toBe('light')
+  })
+
+  it('switches the page when storage is blocked', () => {
+    blockStorage()
+    const { result } = renderHook(() => useColorMode())
+
+    act(() => result.current.setMode('dark'))
+
+    expect(result.current.mode).toBe('dark')
+    expect(html.dataset.colorMode).toBe('dark')
+  })
+
+  it('keeps the mode set with another storage key', () => {
+    localStorage.setItem('polaris-color-mode', 'light')
+    const other = renderHook(() => useColorMode({ storageKey: 'my-app-mode' }))
+    renderHook(() => useColorMode())
+
+    act(() => other.result.current.setMode('dark'))
+
+    expect(html.dataset.colorMode).toBe('dark')
   })
 
   it('setMode stores the mode and switches the page', () => {
