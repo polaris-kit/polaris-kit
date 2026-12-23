@@ -17,36 +17,70 @@ import {
 interface PolarisProviderBaseProps {
   /** A built-in style name or one made with `createStyle`. Defaults to `standard`. */
   look?: StyleName | Style
-  /** Replaces the theme's primary color, in the mode of the theme it is shown with. */
-  accent?: AccentName | Accent
   /** Nonce for the `<style>` tag, for a Content Security Policy. */
   nonce?: string
   children?: ReactNode
 }
 
-interface FixedThemeProps {
-  /** A built-in theme name or a theme of your own. Defaults to `light`. */
-  theme?: ThemeName | Theme
-  /** Mode of the accent. Defaults to the theme's `mode`; needed for a theme of your own without one. */
-  mode?: ThemeMode
+interface NoColorModeProps {
   lightTheme?: undefined
   darkTheme?: undefined
 }
+
+/**
+ * `theme` is a built-in theme name or a theme of your own, `light` by
+ * default. `accent` replaces the theme's primary color, in the theme's
+ * `mode`; a theme of your own without one needs `mode` for an accent.
+ */
+type FixedThemeProps = NoColorModeProps &
+  (
+    | { theme?: ThemeName | Theme; accent?: undefined; mode?: ThemeMode }
+    | {
+        theme?: ThemeName | (Theme & { mode: ThemeMode })
+        accent: AccentName | Accent
+        mode?: ThemeMode
+      }
+    | { theme: Theme; accent: AccentName | Accent; mode: ThemeMode }
+  )
 
 interface ColorModeThemeProps {
   /** Theme shown in light mode. */
   lightTheme: ThemeName | Theme
   /** Theme shown when `<html>` has `data-color-mode="dark"`, set by `ColorModeScript` and `useColorMode`. */
   darkTheme: ThemeName | Theme
+  /** Replaces the primary color of both themes, each in its own mode. */
+  accent?: AccentName | Accent
   theme?: undefined
   mode?: undefined
 }
 
-export type PolarisProviderProps =
-  | (PolarisProviderBaseProps & FixedThemeProps)
-  | (PolarisProviderBaseProps & ColorModeThemeProps)
+export type PolarisProviderProps = PolarisProviderBaseProps &
+  (FixedThemeProps | ColorModeThemeProps)
 
-const toTheme = (theme: ThemeName | Theme) => (typeof theme === 'string' ? themes[theme] : theme)
+function byName<T>(map: Record<string, T>, name: string, kind: string): T {
+  if (!Object.hasOwn(map, name)) {
+    throw new Error(`[Polaris] Unknown ${kind} provided to PolarisProvider: ${name}`)
+  }
+  return map[name]
+}
+
+const toTheme = (theme: ThemeName | Theme) =>
+  typeof theme === 'string' ? byName(themes, theme, 'theme') : theme
+
+/** One theme, with the accent in the theme's mode unless `mode` is given. */
+function fixedThemeCss(theme: Theme, style: Style, accent?: Accent, mode?: ThemeMode) {
+  const accentMode = mode ?? theme.mode
+
+  if (accent && !accentMode) {
+    throw new Error(
+      '[Polaris] Invalid accent or mode provided to PolarisProvider: a theme without a mode needs one for an accent'
+    )
+  }
+
+  return getThemeCss(
+    accent && accentMode ? { theme, style, accent, mode: accentMode } : { theme, style, mode }
+  )
+}
 
 /** The dark theme's colors, for dark mode and, before the mode is known, for a dark system. */
 function darkModeCss(theme: Theme, accent: Accent | undefined) {
@@ -67,8 +101,9 @@ function darkModeCss(theme: Theme, accent: Accent | undefined) {
  */
 export function PolarisProvider(props: PolarisProviderProps) {
   const { look = 'standard', nonce, children } = props
-  const style = typeof look === 'string' ? styles[look] : look
-  const accent = typeof props.accent === 'string' ? accents[props.accent] : props.accent
+  const style = typeof look === 'string' ? byName(styles, look, 'look') : look
+  const accent =
+    typeof props.accent === 'string' ? byName(accents, props.accent, 'accent') : props.accent
   const hasPair = props.lightTheme !== undefined || props.darkTheme !== undefined
 
   if (hasPair && (props.theme !== undefined || !props.lightTheme || !props.darkTheme)) {
@@ -79,7 +114,7 @@ export function PolarisProvider(props: PolarisProviderProps) {
     props.lightTheme && props.darkTheme
       ? getThemeCss({ theme: toTheme(props.lightTheme), style, accent, mode: 'light' }) +
         darkModeCss(toTheme(props.darkTheme), accent)
-      : getThemeCss({ theme: toTheme(props.theme ?? 'light'), style, accent, mode: props.mode })
+      : fixedThemeCss(toTheme(props.theme ?? 'light'), style, accent, props.mode)
 
   return (
     <>

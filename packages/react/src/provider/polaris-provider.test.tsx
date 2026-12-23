@@ -5,11 +5,12 @@ import {
   darkTheme,
   lightTheme,
   paperDarkTheme,
-  paperLightTheme
+  paperLightTheme,
+  type Theme
 } from '@polaris-kit/themes'
 import { render, screen } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, expectTypeOf, it } from 'vitest'
 
 import { Button } from '../components/button'
 import { PolarisProvider, type PolarisProviderProps } from './polaris-provider'
@@ -84,10 +85,29 @@ describe('PolarisProvider', () => {
   })
 
   it('throws for an accent on a theme of your own without a mode', () => {
-    const theme = { colors: lightTheme.colors }
+    const props = {
+      theme: { colors: lightTheme.colors },
+      accent: 'green'
+    } as unknown as PolarisProviderProps
 
-    expect(() => renderToString(<PolarisProvider theme={theme} accent="green" />)).toThrow(
-      'Invalid accent or mode'
+    expect(() => renderToString(<PolarisProvider {...props} />)).toThrow('Invalid accent or mode')
+  })
+
+  it('requires a mode for an accent on a theme of your own without one', () => {
+    expectTypeOf<{ theme: Theme; accent: 'green' }>().not.toExtend<PolarisProviderProps>()
+    expectTypeOf<{ theme: Theme; accent: 'green'; mode: 'dark' }>().toExtend<PolarisProviderProps>()
+    expectTypeOf<{ theme: 'paperDark'; accent: 'olive' }>().toExtend<PolarisProviderProps>()
+  })
+
+  it('rejects an unknown look name', () => {
+    expect(() => renderToString(<PolarisProvider look={'Brutal' as never} />)).toThrow(
+      'Unknown look provided to PolarisProvider: Brutal'
+    )
+  })
+
+  it('rejects an unknown accent name', () => {
+    expect(() => renderToString(<PolarisProvider accent={'red' as never} />)).toThrow(
+      'Unknown accent provided to PolarisProvider: red'
     )
   })
 
