@@ -59,6 +59,10 @@ Components add a global `polaris-<name>` class next to the module class, so cons
 
 Providers render no element of their own, so they have no `forwardRef`, CSS module or stories. They keep the same `<name>.tsx`, `<name>.test.tsx` and `index.ts` files and are exported from `packages/react/src/index.ts`. `PolarisProvider` renders the output of `getThemeCss` in a `<style>` tag on `:root` and uses no hooks, so it also works in React Server Components.
 
+### Color mode (`packages/react/src/color-mode/`)
+
+`ColorModeScript` (an inline script for `<head>`) and `useColorMode` share the `data-color-mode` attribute on `<html>` and the `localStorage` key in `color-mode.ts`. The hook keeps its state there, with `useSyncExternalStore`, so `PolarisProvider` stays free of hooks and context.
+
 ### Themes and styles
 
 - Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. A built-in theme also sets its `mode` and is listed in `themes` (`packages/themes/src/themes/index.ts`). Tests in `packages/themes/src/engine/engine.test.ts` enforce this, so a new key goes into all of them.
