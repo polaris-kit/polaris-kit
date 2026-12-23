@@ -8,6 +8,7 @@ import { colors } from '@polaris-kit/tokens'
  * `applyTheme(paperLightTheme)` + `applyStyle(styles.brutal)`.
  */
 export const paperLightTheme = {
+  mode: 'light' as const,
   colors: {
     /* Surfaces */
     background: '#E8E7E0',
@@ -61,6 +62,7 @@ export const paperLightTheme = {
 } as const
 
 export const paperDarkTheme = {
+  mode: 'dark' as const,
   colors: {
     /* Surfaces */
     background: '#111210',

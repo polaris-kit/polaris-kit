@@ -1,6 +1,7 @@
 import { colors } from '@polaris-kit/tokens'
 
 export const lightTheme = {
+  mode: 'light' as const,
   colors: {
     /* ------------------------ */
     /* Surfaces */

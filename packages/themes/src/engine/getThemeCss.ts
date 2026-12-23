@@ -8,17 +8,17 @@ import {
   type CssVariables
 } from '../internal/variables'
 
-interface ThemeCssBaseOptions {
+export interface ThemeCssOptions {
   theme: Theme
+  accent?: Accent
+  /** Mode of the accent. Defaults to the theme's `mode`. */
+  mode?: ThemeMode
   style?: Style
   /** Include the foundation tokens (`--space-*`, `--radius-*`...). Defaults to `true`. */
   foundation?: boolean
   /** Selector of the generated rule. Defaults to `:root`. */
   selector?: string
 }
-
-export type ThemeCssOptions = ThemeCssBaseOptions &
-  ({ accent?: undefined; mode?: ThemeMode } | { accent: Accent; mode: ThemeMode })
 
 /**
  * Characters that could end the declaration or the rule, or close the
@@ -61,7 +61,8 @@ export function getThemeCss(options: ThemeCssOptions): string {
   }
 
   if (accent) {
-    const colors = mode ? accentVariables(accent, mode) : undefined
+    const accentMode = mode ?? theme.mode
+    const colors = accentMode ? accentVariables(accent, accentMode) : undefined
 
     if (!colors) {
       throw new Error('[Polaris] Invalid accent or mode provided to getThemeCss')

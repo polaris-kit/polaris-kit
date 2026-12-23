@@ -119,9 +119,25 @@ describe('getThemeCss', () => {
     expect(() => getThemeCss({ theme: null as never })).toThrow('Invalid theme')
   })
 
-  it('rejects an accent without its mode', () => {
-    expect(() => getThemeCss({ theme: lightTheme, accent: accents.green } as never)).toThrow(
-      'Invalid accent or mode'
+  it('takes the accent mode from the theme', () => {
+    const variables = parseCss(getThemeCss({ theme: paperDarkTheme, accent: accents.olive })).get(
+      ':root'
     )
+
+    expect(variables?.['--color-primary']).toBe(accents.olive.modes.dark.primary)
+  })
+
+  it('lets an explicit mode win over the theme mode', () => {
+    const variables = parseCss(
+      getThemeCss({ theme: paperDarkTheme, accent: accents.olive, mode: 'light' })
+    ).get(':root')
+
+    expect(variables?.['--color-primary']).toBe(accents.olive.modes.light.primary)
+  })
+
+  it('rejects an accent when neither the theme nor the options give a mode', () => {
+    const theme = { colors: { background: '#fff' } }
+
+    expect(() => getThemeCss({ theme, accent: accents.green })).toThrow('Invalid accent or mode')
   })
 })
