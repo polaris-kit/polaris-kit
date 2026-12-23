@@ -112,11 +112,12 @@ jobs:
       - name: Test stories in Chromium and WebKit
         run: pnpm --filter polaris-storybook test
 
-  # Playwright: screenshot comparison of every story, one job per browser.
-  # Runs inside the official Playwright image so fonts and anti-aliasing
-  # match the committed references.
+  # Playwright: screenshot comparison of every story, in parallel jobs.
+  # WebKit is about 4x slower than Chromium, so it is split into two
+  # shards. Runs inside the official Playwright image so fonts and
+  # anti-aliasing match the committed references.
   visual:
-    name: e2e / visual (${{ matrix.browser }})
+    name: e2e / visual (${{ matrix.browser }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
@@ -124,7 +125,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        include:
+          - browser: chromium
+            shard: 1/1
+          - browser: webkit
+            shard: 1/2
+          - browser: webkit
+            shard: 2/2
 
     steps:
       - name: Checkout repository
@@ -158,13 +165,13 @@ jobs:
           retention-days: 14
 
       - name: Visual tests
-        run: pnpm --filter polaris-storybook test:visual --project=${{ matrix.browser }}
+        run: pnpm --filter polaris-storybook test:visual --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
 
       - name: Upload report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: visual-report-${{ matrix.browser }}
+          name: visual-report-${{ matrix.browser }}-${{ strategy.job-index }}
           path: |
             apps/storybook/playwright-report
             apps/storybook/test-results
