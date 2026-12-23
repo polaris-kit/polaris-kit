@@ -78,15 +78,47 @@ const pixel = createStyle('pixel', {
 applyStyle(pixel)
 ```
 
+## Server rendering
+
+The `apply*` functions write to the DOM, so they run in the browser and the first frame of a server-rendered page has no theme. `getThemeCss` returns the same variables as CSS text, to render in a `<style>` tag on the server:
+
+```tsx
+// app/layout.tsx (Next.js App Router)
+import { accents, getThemeCss, paperLightTheme, styles } from '@polaris-kit/themes'
+
+const themeCss = getThemeCss({
+  theme: paperLightTheme,
+  accent: accents.olive,
+  mode: 'light',
+  style: styles.brutal
+})
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-style="brutal" data-accent="olive">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: themeCss }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+- It includes the foundation tokens unless `foundation: false`, and writes one rule for `selector` (`:root` by default).
+- An `accent` needs the `mode` of its theme, as in `applyAccent`.
+- It doesn't set `data-style` or `data-accent`; add them yourself if your CSS reads them.
+- It throws on a value or selector with `;`, `{`, `}` or `<`, which could end the rule or the `<style>` tag.
+
 ## Exports
 
 - `lightTheme`, `darkTheme` — built-in themes
 - `paperLightTheme`, `paperDarkTheme` — the warm off-white (and near-black) canvas of mateusneiva.com, with olive as primary
 - `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `blockStyle` — built-in styles
 - `accents`, `blueAccent`, `greenAccent`, `inkAccent`, `oliveAccent` — built-in accents
-- `createTheme`, `applyTheme`, `applyFoundationTokens` — theme engine utilities
+- `createTheme`, `applyTheme`, `applyFoundationTokens`, `getThemeCss` — theme engine utilities
 - `createStyle`, `applyStyle`, `applyAccent` — style and accent utilities
-- `ThemeMode`, `Style`, `StyleName`, `StyleTokens`, `Accent`, `AccentName`, `AccentColors` — types
+- `Theme`, `ThemeMode`, `ThemeCssOptions`, `Style`, `StyleName`, `StyleTokens`, `Accent`, `AccentName`, `AccentColors` — types
 
 ## Documentation
 

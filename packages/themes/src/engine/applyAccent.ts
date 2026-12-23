@@ -1,7 +1,6 @@
 import type { Accent, ThemeMode } from '../types'
 
-import { normalizeKeys } from '../internal/utils/normalizeKeys'
-import { applyVariables } from '../internal/applyVariables'
+import { accentVariables, setVariables } from '../internal/variables'
 
 /**
  * Overrides the `--color-primary*` family with an accent.
@@ -14,16 +13,13 @@ export function applyAccent(
   mode: ThemeMode,
   root: HTMLElement = document.documentElement
 ) {
-  const colors = accent?.modes?.[mode]
+  const variables = accentVariables(accent, mode)
 
-  if (!colors) {
+  if (!variables) {
     throw new Error('[Polaris] Invalid accent or mode provided to applyAccent')
   }
 
-  applyVariables(normalizeKeys(colors), {
-    prefix: 'color',
-    root
-  })
+  setVariables(variables, root)
 
   root.dataset.accent = accent.name
 }

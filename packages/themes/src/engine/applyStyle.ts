@@ -1,7 +1,6 @@
 import type { Style } from '../types'
 
-import { normalizeKeys } from '../internal/utils/normalizeKeys'
-import { applyVariables } from '../internal/applyVariables'
+import { setVariables, styleVariables } from '../internal/variables'
 
 /**
  * Applies a style as `--style-*` CSS variables and sets `data-style`.
@@ -14,10 +13,7 @@ export function applyStyle(style: Style, root: HTMLElement = document.documentEl
     throw new Error('[Polaris] Invalid style provided to applyStyle')
   }
 
-  applyVariables(normalizeKeys(style.tokens), {
-    prefix: 'style',
-    root
-  })
+  setVariables(styleVariables(style), root)
 
   root.dataset.style = style.name
 }

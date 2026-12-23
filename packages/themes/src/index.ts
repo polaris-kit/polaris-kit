@@ -34,13 +34,22 @@ export { accents, blueAccent, greenAccent, inkAccent, oliveAccent } from './acce
 /* Theme engine */
 /* ---------------------------------- */
 
-export { createTheme, applyTheme, applyFoundationTokens, applyStyle, applyAccent } from './engine'
+export {
+  createTheme,
+  applyTheme,
+  applyFoundationTokens,
+  applyStyle,
+  applyAccent,
+  getThemeCss
+} from './engine'
+export type { ThemeCssOptions } from './engine'
 
 /* ---------------------------------- */
 /* Types */
 /* ---------------------------------- */
 
 export type {
+  Theme,
   ThemeMode,
   Style,
   StyleName,
