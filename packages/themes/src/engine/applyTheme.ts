@@ -1,8 +1,6 @@
 import type { ThemeMode, Theme } from '../types'
 
-import { flattenTokens } from '../internal/flattenTokens'
-import { normalizeKeys } from '../internal/utils/normalizeKeys'
-import { applyVariables } from '../internal/applyVariables'
+import { setVariables, themeVariables } from '../internal/variables'
 
 let currentTheme: ThemeMode | null = null
 
@@ -16,13 +14,7 @@ export function applyTheme(theme: Theme, root = document.documentElement) {
     throw new Error('[Polaris] Invalid theme provided to applyTheme')
   }
 
-  const flattened = flattenTokens(theme.colors)
-  const normalized = normalizeKeys(flattened)
-
-  applyVariables(normalized, {
-    prefix: 'color',
-    root
-  })
+  setVariables(themeVariables(theme), root)
 }
 
 /**
