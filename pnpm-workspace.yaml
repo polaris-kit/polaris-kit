@@ -1,3 +1,10 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+overrides:
+  '@storybook/*': 10.4.6
+
+# pnpm blocks dependency install scripts unless allowed here.
+allowBuilds:
+  esbuild: true

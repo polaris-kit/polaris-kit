@@ -29,13 +29,5 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@10.34.10",
-  "pnpm": {
-    "overrides": {
-      "@storybook/*": "10.4.6"
-    },
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  }
+  "packageManager": "pnpm@12.30.1"
 }
