@@ -37,6 +37,25 @@ export function App() {
 
 `PolarisProvider` renders the theme, style and accent as CSS variables on `:root` in a `<style>` tag, so it works in server rendering (a Next.js Server Component included) without a first frame in the default look. `look` picks the style. It takes built-in names, a theme object of your own (`{ mode, colors }`) or a style made with `createStyle`; the accent follows the theme's mode, and an unknown name throws. Use one provider, at the root of the app.
 
+### Dark mode
+
+Pass `lightTheme` and `darkTheme` instead of `theme`, and render `ColorModeScript` in `<head>` so the page doesn't flash in the wrong mode:
+
+```tsx
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <ColorModeScript />
+  </head>
+  <body>
+    <PolarisProvider lightTheme="paperLight" darkTheme="paperDark" look="brutal" accent="olive">
+      {children}
+    </PolarisProvider>
+  </body>
+</html>
+```
+
+`useColorMode()` returns `{ mode, resolvedMode, setMode }` for a theme toggle in a client component. `mode` can be `light`, `dark` or `system`, and the choice is kept in `localStorage`.
+
 ## Components
 
 - Actions: `Button`, `Link`

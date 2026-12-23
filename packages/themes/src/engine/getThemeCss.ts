@@ -23,7 +23,7 @@ interface ThemeCssBaseOptions {
 type ThemeCssAccentOptions =
   | { theme: Theme; accent?: undefined; mode?: ThemeMode }
   | { theme: Theme & { mode: ThemeMode }; accent: Accent; mode?: ThemeMode }
-  | { theme: Theme; accent: Accent; mode: ThemeMode }
+  | { theme: Theme; accent?: Accent; mode: ThemeMode }
 
 export type ThemeCssOptions = ThemeCssBaseOptions & ThemeCssAccentOptions
 
