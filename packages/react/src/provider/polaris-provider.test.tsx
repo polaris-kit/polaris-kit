@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import {
   accents,
   createStyle,
@@ -14,6 +15,11 @@ import { Button } from '../components/button'
 import { PolarisProvider, type PolarisProviderProps } from './polaris-provider'
 
 const rootVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name)
+
+/** A wrapper typed from the component, as consumers write them. */
+function Wrapper(props: ComponentProps<typeof PolarisProvider>) {
+  return <PolarisProvider {...props} />
+}
 
 describe('PolarisProvider', () => {
   it('renders its children', () => {
@@ -128,6 +134,12 @@ describe('PolarisProvider', () => {
       expect(() => renderToString(<PolarisProvider {...props} />)).toThrow(
         'either theme or lightTheme and darkTheme'
       )
+    })
+
+    it('can be wrapped with the props type of the component', () => {
+      render(<Wrapper theme="dark" />)
+
+      expect(rootVar('--color-background')).toBe(darkTheme.colors.background)
     })
 
     it('rejects half of the pair', () => {
