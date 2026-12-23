@@ -7,7 +7,7 @@ on:
       - main
 
 jobs:
-  build:
+  lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,19 +29,63 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+  typecheck:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Build packages
         run: pnpm build:packages
 
       - name: Typecheck
         run: pnpm check-types
 
+  # Vitest: unit tests of the packages.
+  unit:
+    name: vitest / unit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build:packages
+
       - name: Test
         run: pnpm test
 
-  # Story tests in Chromium and WebKit: Licht runs on Tauri, whose webviews
-  # are WebView2 (Windows), WKWebView (macOS) and WebKitGTK (Linux). Runs
-  # inside the official Playwright image, which ships both browsers.
+  # Vitest: every story in Chromium and WebKit. Licht runs on Tauri, whose
+  # webviews are WebView2 (Windows), WKWebView (macOS) and WebKitGTK (Linux).
+  # Runs inside the official Playwright image, which ships both browsers.
   stories:
+    name: vitest / stories
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
@@ -68,12 +112,26 @@ jobs:
       - name: Test stories in Chromium and WebKit
         run: pnpm --filter polaris-storybook test
 
-  # Screenshot comparison of every story. Runs inside the official Playwright
-  # image so fonts and anti-aliasing match the committed references.
+  # Playwright: screenshot comparison of every story, in parallel jobs.
+  # WebKit is about 4x slower than Chromium, so it is split into two
+  # shards. Runs inside the official Playwright image so fonts and
+  # anti-aliasing match the committed references.
   visual:
+    name: e2e / visual (${{ matrix.browser }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            shard: 1/1
+          - browser: webkit
+            shard: 1/2
+          - browser: webkit
+            shard: 2/2
 
     steps:
       - name: Checkout repository
@@ -99,6 +157,7 @@ jobs:
 
       # The built Storybook, to browse a pull request's changes locally.
       - name: Upload Storybook
+        if: matrix.browser == 'chromium'
         uses: actions/upload-artifact@v4
         with:
           name: storybook
@@ -106,13 +165,13 @@ jobs:
           retention-days: 14
 
       - name: Visual tests
-        run: pnpm --filter polaris-storybook test:visual
+        run: pnpm --filter polaris-storybook test:visual --project=${{ matrix.browser }} --shard=${{ matrix.shard }}
 
       - name: Upload report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: visual-report
+          name: visual-report-${{ matrix.browser }}-${{ strategy.job-index }}
           path: |
             apps/storybook/playwright-report
             apps/storybook/test-results
