@@ -20,7 +20,7 @@
     "vite": "8.4.4"
   },
   "devDependencies": {
-    "@playwright/test": "1.61.1",
+    "@playwright/test": "1.66.1",
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/addon-docs": "11.1.0",
     "@storybook/addon-themes": "11.1.0",
@@ -33,7 +33,7 @@
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "oxlint": "1.98.0",
-    "playwright": "1.61.1",
+    "playwright": "1.66.1",
     "storybook": "11.1.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
