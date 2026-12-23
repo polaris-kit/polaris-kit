@@ -38,16 +38,11 @@ jobs:
       - name: Test
         run: pnpm test
 
-      # Licht runs on Tauri: Chromium is WebView2 (Windows), WebKit is
-      # WKWebView (macOS) and WebKitGTK (Linux).
-      - name: Install Playwright browsers
-        run: pnpm --filter polaris-storybook exec playwright install --with-deps chromium webkit
-
-      - name: Test stories in Chromium and WebKit
-        run: pnpm --filter polaris-storybook test
-
-  # Screenshot comparison of every story. Runs inside the official Playwright
-  # image so fonts and anti-aliasing match the committed references.
+  # Story tests and screenshot comparison of every story, in Chromium and
+  # WebKit: Licht runs on Tauri, whose webviews are WebView2 (Windows),
+  # WKWebView (macOS) and WebKitGTK (Linux). Runs inside the official
+  # Playwright image, which ships the browsers, so fonts and anti-aliasing
+  # match the committed references.
   visual:
     runs-on: ubuntu-latest
     container:
@@ -71,6 +66,9 @@ jobs:
 
       - name: Build packages
         run: pnpm build:packages
+
+      - name: Test stories in Chromium and WebKit
+        run: pnpm --filter polaris-storybook test
 
       - name: Build Storybook
         run: pnpm build:storybook
