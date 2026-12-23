@@ -8,17 +8,24 @@ import {
   type CssVariables
 } from '../internal/variables'
 
-export interface ThemeCssOptions {
-  theme: Theme
-  accent?: Accent
-  /** Mode of the accent. Defaults to the theme's `mode`. */
-  mode?: ThemeMode
+interface ThemeCssBaseOptions {
   style?: Style
   /** Include the foundation tokens (`--space-*`, `--radius-*`...). Defaults to `true`. */
   foundation?: boolean
   /** Selector of the generated rule. Defaults to `:root`. */
   selector?: string
 }
+
+/**
+ * An accent needs a mode: the theme's `mode`, or `mode` here for a theme
+ * without one.
+ */
+type ThemeCssAccentOptions =
+  | { theme: Theme; accent?: undefined; mode?: ThemeMode }
+  | { theme: Theme & { mode: ThemeMode }; accent: Accent; mode?: ThemeMode }
+  | { theme: Theme; accent: Accent; mode: ThemeMode }
+
+export type ThemeCssOptions = ThemeCssBaseOptions & ThemeCssAccentOptions
 
 /**
  * Characters that could end the declaration or the rule, or close the

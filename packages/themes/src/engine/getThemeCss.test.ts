@@ -1,13 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, expectTypeOf, it } from 'vitest'
 
 import { accents } from '../accents'
 import { createStyle, styles } from '../styles'
-import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme } from '../themes'
+import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme, themes } from '../themes'
+import type { Accent, Theme, ThemeMode } from '../types'
 import { applyAccent } from './applyAccent'
 import { applyFoundationTokens } from './applyFoundationTokens'
 import { applyStyle } from './applyStyle'
 import { applyTheme } from './applyTheme'
-import { getThemeCss } from './getThemeCss'
+import { getThemeCss, type ThemeCssOptions } from './getThemeCss'
 
 /** Reads the declarations of every rule in a stylesheet, keyed by selector. */
 function parseCss(css: string) {
@@ -138,6 +139,18 @@ describe('getThemeCss', () => {
   it('rejects an accent when neither the theme nor the options give a mode', () => {
     const theme = { colors: { background: '#fff' } }
 
-    expect(() => getThemeCss({ theme, accent: accents.green })).toThrow('Invalid accent or mode')
+    const options = { theme, accent: accents.green } as unknown as ThemeCssOptions
+
+    expect(() => getThemeCss(options)).toThrow('Invalid accent or mode')
+  })
+
+  it('requires a mode for an accent on a theme without one', () => {
+    expectTypeOf<{ theme: Theme; accent: Accent }>().not.toExtend<ThemeCssOptions>()
+    expectTypeOf<{ theme: Theme; accent: Accent; mode: ThemeMode }>().toExtend<ThemeCssOptions>()
+    expectTypeOf<{ theme: typeof paperDarkTheme; accent: Accent }>().toExtend<ThemeCssOptions>()
+    expectTypeOf<{
+      theme: (typeof themes)['paperDark']
+      accent: Accent
+    }>().toExtend<ThemeCssOptions>()
   })
 })
