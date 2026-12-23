@@ -27,7 +27,7 @@ pnpm workspace with Turborepo:
 
 ## Commands
 
-Run from the repository root. Node `>=24` and pnpm 9 (`packageManager` in `package.json`); do not use npm or yarn.
+Run from the repository root. Node `>=24` and pnpm 12 (`packageManager` in `package.json`; pnpm settings live in `pnpm-workspace.yaml`); do not use npm or yarn.
 
 ```bash
 pnpm install
