@@ -32,7 +32,7 @@
   "packageManager": "pnpm@9.0.0",
   "pnpm": {
     "overrides": {
-      "@storybook/*": "10.4.6"
+      "@storybook/*": "11.1.0"
     }
   }
 }
