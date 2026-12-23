@@ -44,11 +44,11 @@
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
-    "@storybook/react": "10.4.6",
+    "@storybook/react": "11.1.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",
-    "tsup": "8.0.0",
+    "tsup": "9.0.0",
     "typescript": "6.0.3"
   }
 }

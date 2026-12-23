@@ -14,6 +14,13 @@ updates:
       # Update all three together, then regenerate the screenshots.
       - dependency-name: playwright
       - dependency-name: '@playwright/test'
+      # TypeScript 7 has no JavaScript API, which tsup needs to emit the
+      # declaration files.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Keep the types on the Node version the project runs (engines: >=24).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types:
@@ -26,11 +33,6 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
-    ignore:
-      # changesets/action v2 only works with Changesets CLI v3; the project
-      # is on CLI v2. Move both together.
-      - dependency-name: changesets/action
-        update-types: ['version-update:semver-major']
     groups:
       actions:
         patterns:
