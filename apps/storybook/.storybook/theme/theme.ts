@@ -1,16 +1,19 @@
 import { create } from 'storybook/theming'
 import { darkTheme as PolarisDarkTheme, lightTheme as PolarisLightTheme } from '@polaris-kit/themes'
 
+// Storybook renders brandTitle as HTML when brandImage is not set.
+// The mark switches its own colour with prefers-color-scheme.
 const shared = {
-  brandTitle: 'Polaris UI',
-  brandUrl: 'https://github.com/polaris-ui',
-  colorPrimary: '#3B82F6',
-  colorSecondary: '#2563EB'
+  brandTitle:
+    '<span style="display:inline-flex;align-items:center;gap:8px"><img src="./brand/mark-compact.svg" width="24" height="24" alt="" /><span style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em">polaris</span></span>',
+  brandUrl: 'https://github.com/polaris-kit/polaris-kit'
 }
 
 export const darkTheme = create({
   ...shared,
   base: 'dark',
+  colorPrimary: '#F87171',
+  colorSecondary: '#F87171',
   appBg: PolarisDarkTheme.colors.background,
   appContentBg: PolarisDarkTheme.colors.background,
   appBorderColor: PolarisDarkTheme.colors.border,
@@ -21,6 +24,8 @@ export const darkTheme = create({
 export const lightTheme = create({
   ...shared,
   base: 'light',
+  colorPrimary: '#B91C1C',
+  colorSecondary: '#B91C1C',
   appBg: PolarisLightTheme.colors.background,
   appContentBg: PolarisLightTheme.colors.background,
   appBorderColor: PolarisLightTheme.colors.border,
