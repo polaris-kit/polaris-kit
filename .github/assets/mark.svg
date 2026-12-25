@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Polaris">
+<style>svg{color:#B91C1C}@media (prefers-color-scheme:dark){svg{color:#F87171}}</style>
+<g transform="translate(0 0)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="50,1 39,39 50,50" fill="currentColor" stroke="none"/>
+<path d="M58.45 58.45L85.33 50M55.9 55.9L74.65 50M53.34 53.34L63.98 50M58.45 58.45L50 85.33M55.9 55.9L50 74.65M53.34 53.34L50 63.98" stroke-width="0.42"/>
+<path d="M40.67 59.33L50 89M42.35 57.65L50 81.99M44.02 55.98L50 74.99M45.7 54.3L50 67.98M40.67 59.33L11 50M42.35 57.65L18.01 50M44.02 55.98L25.01 50M45.7 54.3L32.02 50" stroke-width="0.42"/>
+<path d="M40.08 40.08L8.5 50M41.15 41.15L13.01 50M42.23 42.23L17.51 50M43.31 43.31L22.01 50M44.38 44.38L26.51 50M45.46 45.46L31.02 50M46.54 46.54L35.52 50" stroke-width="0.42"/>
+<path d="M50 1L50 96M4 50L96 50M39 39L61 61M61 39L39 61" stroke-width="0.9"/>
+<path d="M50 1L61 39L96 50L61 61L50 96L39 61L4 50L39 39Z" stroke-width="0.9"/>
+</g>
+</svg>

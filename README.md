@@ -1,4 +1,7 @@
-# ✨ Polaris UI
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
+  <img alt="polaris: React components in five visual styles, with the same API in every one" src=".github/assets/banner-light.png" />
+</picture>
 
 [![npm version](https://img.shields.io/npm/v/@polaris-kit/react.svg)](https://www.npmjs.com/package/@polaris-kit/react)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
