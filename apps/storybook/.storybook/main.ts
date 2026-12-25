@@ -25,6 +25,8 @@ const config: StorybookConfig = {
     getAbsolutePath('@storybook/addon-themes')
   ],
   framework: getAbsolutePath('@storybook/react-vite'),
+  // Brand assets (favicon and sidebar mark) live with the repository's GitHub assets.
+  staticDirs: [{ from: '../../../.github/assets', to: '/brand' }],
   async viteFinal(config) {
     const addonDocsRoot = getAbsolutePath('@storybook/addon-docs')
 
