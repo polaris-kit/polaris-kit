@@ -1,0 +1,86 @@
+import { ColorItem, ColorPalette, Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Overview/Brand" />
+
+export const Tile = ({ src, size, label }) => (
+  <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div
+      style={{
+        width: 200,
+        height: 200,
+        borderRadius: 12,
+        // The SVGs follow prefers-color-scheme, so the tile does too.
+        colorScheme: 'light dark',
+        background: 'light-dark(#F3F2ED, #0A1020)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}
+    >
+      <img src={src} width={size} height={size} alt="" />
+    </div>
+    <figcaption style={{ fontSize: 13, color: 'var(--polaris-docs-text)' }}>{label}</figcaption>
+  </figure>
+)
+
+# Brand
+
+The Polaris mark is the polar star drawn in line, like an engraving: the shading comes from
+the density of the lines on each face, and the dark face of the north point is solid, like
+the needle of a compass. The four points are the same length; the north one is drawn 7%
+longer so it looks equal, because the solid face makes it read shorter.
+
+## Mark
+
+<div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', marginBottom: 24 }}>
+  <Tile src="./brand/mark.svg" size={160} label="Full: 64 px and up" />
+  <Tile src="./brand/mark-compact.svg" size={160} label="Compact: below 64 px" />
+  <Tile src="./brand/mark-compact.svg" size={32} label="Compact at 32 px" />
+</div>
+
+- **Full** (`mark.svg`): headers, banners and anything 64 px or larger.
+- **Compact** (`mark-compact.svg`): favicons, avatars and anything smaller. It drops the
+  shading lines and thickens the contour so the star and the solid north still read at 16 px.
+- Both SVGs switch from the ink red to the light red with `prefers-color-scheme`.
+- Leave clear space around the mark of at least a quarter of its size, and do not rotate,
+  stretch or outline it.
+
+The files live in [`.github/assets`](https://github.com/polaris-kit/polaris-kit/tree/main/.github/assets),
+with the README banners in light and dark.
+
+## Wordmark
+
+"polaris", lowercase, in Space Grotesk 600 with `-0.04em` letter spacing, set to the right
+of the mark. Size the mark at about 1.2 times the wordmark's font size.
+
+## Palette
+
+<ColorPalette>
+  <ColorItem
+    title="Ink"
+    subtitle="Mark on Paper (5.8:1)"
+    colors={{ Ink: '#B91C1C', 'Light ink': '#F87171' }}
+  />
+  <ColorItem
+    title="Backgrounds"
+    subtitle="Paper (light) and Night (dark)"
+    colors={{ Paper: '#F3F2ED', Night: '#0A1020' }}
+  />
+  <ColorItem
+    title="Text"
+    subtitle="Graphite on Paper (15.8:1), Mist on Night (17.5:1)"
+    colors={{ Graphite: '#18181B', Mist: '#F5F6F8' }}
+  />
+</ColorPalette>
+
+- Use **Ink** on Paper and **Light ink** on Night.
+- The brand red is for the brand only. It is not one of the library's accents, and the same
+  red (`red.700`) is the `danger` color of the paper themes, so do not use it for buttons or
+  links in product UI.
+- In the style showcases, the mark may take the accent of each style instead of the red.
+
+## Type
+
+- **Space Grotesk** 600: wordmark and headings.
+- **Inter** 400 to 600: body text and interface.
+- **JetBrains Mono** 400: code and labels.
