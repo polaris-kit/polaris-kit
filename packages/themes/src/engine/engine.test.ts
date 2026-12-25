@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, expectTypeOf, it } from 'vitest'
 
 import { accents } from '../accents'
 import { createStyle, standardStyle, styles } from '../styles'
@@ -6,6 +6,8 @@ import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme, themes } from '
 import { applyAccent } from './applyAccent'
 import { applyStyle } from './applyStyle'
 import { applyTheme } from './applyTheme'
+import { createTheme } from './createTheme'
+import type { Theme } from '../types'
 
 const root = () => document.documentElement
 const cssVar = (name: string, el: HTMLElement = root()) => el.style.getPropertyValue(name)
@@ -101,5 +103,32 @@ describe('applyAccent', () => {
     expect(new Set(Object.keys(accent.modes.light))).toEqual(
       new Set(Object.keys(accent.modes.dark))
     )
+  })
+})
+
+describe('createTheme', () => {
+  it('flattens a nested object into CSS variables', () => {
+    expect(
+      createTheme({ colors: { primary: '#B91C1C', surface: { raised: '#FFFFFF' } }, radius: 4 })
+    ).toEqual({
+      '--colors-primary': '#B91C1C',
+      '--colors-surface-raised': '#FFFFFF',
+      '--radius': '4'
+    })
+  })
+
+  it('accepts objects typed with an interface', () => {
+    interface BrandTheme {
+      colors: { primary: string }
+    }
+    const brand: BrandTheme = { colors: { primary: '#B91C1C' } }
+
+    expectTypeOf(createTheme).toBeCallableWith(brand)
+  })
+})
+
+describe('Theme', () => {
+  it('types keys beyond colors and mode as unknown', () => {
+    expectTypeOf<Theme['typography']>().toBeUnknown()
   })
 })
