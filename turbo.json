@@ -20,6 +20,10 @@
     "test": {
       "dependsOn": ["^build"],
       "outputs": []
+    },
+    "@polaris-kit/react#test": {
+      "dependsOn": ["build"],
+      "outputs": []
     }
   }
 }
