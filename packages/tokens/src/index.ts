@@ -30,9 +30,17 @@ export {
 } from './typography'
 
 /* ---------------------------------- */
+/* Values without CSS, and how to write them as CSS */
+/* ---------------------------------- */
+
+export { foundation } from './foundation'
+export { toBoxShadow, toFontFamily, toRem } from './css'
+
+/* ---------------------------------- */
 /* Types (public API) */
 /* ---------------------------------- */
 
+export type { ShadowLayer } from './css'
 export type { ColorsToken } from './colors'
 export type { SpacingToken, SpaceToken } from './spacing'
 export type { RadiusToken } from './radius'

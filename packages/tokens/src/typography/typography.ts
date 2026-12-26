@@ -3,36 +3,38 @@
  * Design Tokens - Typography
  */
 
-export const fontFamily = {
-  sans: [
-    'Inter',
-    'system-ui',
-    '-apple-system',
-    'BlinkMacSystemFont',
-    '"Segoe UI"',
-    'sans-serif'
-  ].join(', '),
+import { mapScale, toFontFamily, toRem } from '../css'
 
-  serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'].join(', '),
+/** Family names in order of preference. */
+export const fontFamilies = {
+  sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
 
-  mono: ['"JetBrains Mono"', '"Fira Code"', '"Cascadia Code"', 'monospace'].join(', ')
+  serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+
+  mono: ['JetBrains Mono', 'Fira Code', 'Cascadia Code', 'monospace']
 } as const
 
-export const fontSize = {
-  xs: '0.75rem',
-  sm: '0.875rem',
-  base: '1rem',
-  lg: '1.125rem',
-  xl: '1.25rem',
-  '2xl': '1.5rem',
-  '3xl': '1.875rem',
-  '4xl': '2.25rem',
-  '5xl': '3rem',
-  '6xl': '3.75rem',
-  '7xl': '4.5rem',
-  '8xl': '6rem',
-  '9xl': '8rem'
+export const fontFamily = /* @__PURE__ */ mapScale(fontFamilies, toFontFamily)
+
+/** The scale in pixels. */
+export const fontSizePixels = {
+  xs: 12,
+  sm: 14,
+  base: 16,
+  lg: 18,
+  xl: 20,
+  '2xl': 24,
+  '3xl': 30,
+  '4xl': 36,
+  '5xl': 48,
+  '6xl': 60,
+  '7xl': 72,
+  '8xl': 96,
+  '9xl': 128
 } as const
+
+/** The scale in `rem`, to respect the user's root font size. */
+export const fontSize = /* @__PURE__ */ mapScale(fontSizePixels, toRem)
 
 export const fontWeight = {
   thin: 100,
@@ -55,14 +57,20 @@ export const lineHeight = {
   loose: 2
 } as const
 
-export const letterSpacing = {
-  tighter: '-0.05em',
-  tight: '-0.025em',
-  normal: '0',
-  wide: '0.025em',
-  wider: '0.05em',
-  widest: '0.1em'
+/** Multiples of the font size. */
+export const letterSpacingRatios = {
+  tighter: -0.05,
+  tight: -0.025,
+  normal: 0,
+  wide: 0.025,
+  wider: 0.05,
+  widest: 0.1
 } as const
+
+export const letterSpacing = {
+  .../* @__PURE__ */ mapScale(letterSpacingRatios, (ratio) => `${ratio}em`),
+  normal: '0'
+}
 
 export type FontFamilyToken = keyof typeof fontFamily
 export type FontSizeToken = keyof typeof fontSize

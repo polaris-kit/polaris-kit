@@ -5,19 +5,29 @@
  * Border radius scale inspired by Tailwind CSS.
  */
 
-export const radius = {
-  none: '0px',
+import { mapScale, toRem } from '../css'
 
-  xs: '0.125rem',
-  sm: '0.25rem',
-  md: '0.375rem',
-  lg: '0.5rem',
+/** The scale in pixels. */
+export const radiusPixels = {
+  none: 0,
 
-  xl: '0.75rem',
-  '2xl': '1rem',
-  '3xl': '1.5rem',
+  xs: 2,
+  sm: 4,
+  md: 6,
+  lg: 8,
 
-  full: '9999px'
+  xl: 12,
+  '2xl': 16,
+  '3xl': 24,
+
+  full: 9999
 } as const
+
+/** The scale in `rem`. The ends stay in pixels: they don't depend on the font size. */
+export const radius = {
+  .../* @__PURE__ */ mapScale(radiusPixels, toRem),
+  none: '0px',
+  full: '9999px'
+}
 
 export type RadiusToken = keyof typeof radius
