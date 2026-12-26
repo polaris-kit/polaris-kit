@@ -1,0 +1,16 @@
+/* Generated from packages/specs. To change it, edit the spec and run `pnpm generate:specs`. */
+
+.base {
+  --input-field-height: var(--style-control-height-md, 2.5rem);
+  --input-field-padding-x: 0.75rem;
+  --input-field-text: var(--style-control-text, 0.875rem);
+  --input-field-radius: var(--style-radius-control, var(--radius-md));
+  --input-field-fill: var(--style-field-fill, transparent);
+  --input-field-stroke: var(--style-stroke-strong, var(--color-border));
+  --input-field-foreground: var(--color-foreground);
+  --input-placeholder-foreground: var(--color-muted-foreground);
+  --input-focus-stroke: var(--style-focus-ring-color, var(--color-primary));
+  --input-focus-glow: 3px;
+  --input-focus-amount: 35%;
+  --input-disabled-opacity: 0.5;
+}

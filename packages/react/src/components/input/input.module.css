@@ -1,21 +1,23 @@
 .input {
+  composes: base from './input.generated.module.css';
+
   display: flex;
   box-sizing: border-box;
 
   width: 100%;
-  height: var(--style-control-height-md, 2.5rem);
-  padding: 0 0.75rem;
+  height: var(--input-field-height);
+  padding: 0 var(--input-field-padding-x);
 
   font-family: var(--style-font-body, var(--font-family-sans, sans-serif));
-  font-size: var(--style-control-text, 0.875rem);
+  font-size: var(--input-field-text);
 
   border-style: solid;
   border-width: var(--style-field-border-width, max(var(--style-stroke-width, 1px), 1px));
-  border-color: var(--style-stroke-strong, var(--color-border));
-  border-radius: var(--style-radius-control, var(--radius-md));
+  border-color: var(--input-field-stroke);
+  border-radius: var(--input-field-radius);
 
-  color: var(--color-foreground);
-  background-color: var(--style-field-fill, transparent);
+  color: var(--input-field-foreground);
+  background-color: var(--input-field-fill);
   backdrop-filter: blur(var(--style-field-blur, 0px));
   outline: none;
 
@@ -23,18 +25,18 @@
 }
 
 .input::placeholder {
-  color: var(--color-muted-foreground);
+  color: var(--input-placeholder-foreground);
 }
 
 .input:focus-visible {
-  border-color: var(--style-focus-ring-color, var(--color-primary));
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--style-focus-ring-color, var(--color-primary)) 35%, transparent);
+  border-color: var(--input-focus-stroke);
+  box-shadow: 0 0 0 var(--input-focus-glow)
+    color-mix(in srgb, var(--input-focus-stroke) var(--input-focus-amount), transparent);
 }
 
 .input:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: var(--input-disabled-opacity);
 }
 
 @media (prefers-reduced-motion: reduce) {

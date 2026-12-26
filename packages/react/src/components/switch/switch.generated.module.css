@@ -1,0 +1,18 @@
+/* Generated from packages/specs. To change it, edit the spec and run `pnpm generate:specs`. */
+
+.base {
+  --switch-track-width: 2.75rem;
+  --switch-track-height: 1.5rem;
+  --switch-track-radius: var(--style-radius-switch, var(--radius-full));
+  --switch-track-fill: var(--color-muted);
+  --switch-track-stroke: var(--style-stroke-strong, var(--color-border));
+  --switch-track-checked-fill: var(--color-primary);
+  --switch-track-checked-stroke: var(--color-primary);
+  --switch-thumb-size: 1.2rem;
+  --switch-thumb-inset: 2px;
+  --switch-thumb-travel: 1.25rem;
+  --switch-thumb-radius: var(--style-radius-switch, var(--radius-full));
+  --switch-thumb-fill: var(--color-foreground);
+  --switch-thumb-checked-fill: var(--color-primary-foreground);
+  --switch-disabled-opacity: 0.5;
+}

@@ -16,7 +16,9 @@ import type { ButtonProps } from './button'
  * warning and danger buttons once rendered without hover or text colors.
  */
 
-const css = readFileSync(new URL('button.module.css', import.meta.url), 'utf8')
+const css = ['button.module.css', 'button.generated.module.css']
+  .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8'))
+  .join('\n')
 
 const colors = [
   'primary',
@@ -29,10 +31,10 @@ const colors = [
 
 const toKebab = (key: string) => key.replaceAll(/[A-Z]/gu, (char) => `-${char.toLowerCase()}`)
 
-const ruleBody = (className: string) => {
-  const match = new RegExp(`\\.${className}\\s*\\{([^}]*)\\}`, 'u').exec(css)
-  return match?.[1] ?? ''
-}
+const ruleBody = (className: string) =>
+  [...css.matchAll(new RegExp(`\\.${className}\\s*\\{([^}]*)\\}`, 'gu'))]
+    .map(([, body]) => body)
+    .join('\n')
 
 const themes = { darkTheme, lightTheme, paperDarkTheme, paperLightTheme }
 
@@ -41,11 +43,11 @@ describe('Button colors', () => {
     const body = ruleBody(color)
 
     for (const variable of [
-      '--button-bg',
-      '--button-bg-hover',
-      '--button-fg',
-      '--button-border',
-      '--button-tint'
+      '--button-color-fill',
+      '--button-color-fill-hover',
+      '--button-color-foreground',
+      '--button-color-stroke',
+      '--button-color-tint'
     ]) {
       expect(body, `.${color} is missing ${variable}`).toContain(`${variable}:`)
     }
