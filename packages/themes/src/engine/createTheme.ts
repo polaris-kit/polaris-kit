@@ -3,17 +3,13 @@
  * Theme Engine - CSS Variables Generator
  */
 
-type ThemeObject = Record<string, any>
-
 /**
  * Flattens a nested theme object into CSS variables.
  */
-function flattenTheme(obj: ThemeObject, prefix = ''): Record<string, string> {
+function flattenTheme(obj: object, prefix = ''): Record<string, string> {
   const vars: Record<string, string> = {}
 
-  for (const key in obj) {
-    const value = obj[key]
-
+  for (const [key, value] of Object.entries(obj)) {
     if (value && typeof value === 'object') {
       Object.assign(vars, flattenTheme(value, `${prefix}${key}-`))
     } else {
@@ -27,6 +23,6 @@ function flattenTheme(obj: ThemeObject, prefix = ''): Record<string, string> {
 /**
  * Converts a theme object into CSS variables map.
  */
-export function createTheme(theme: ThemeObject) {
+export function createTheme(theme: object) {
   return flattenTheme(theme)
 }
