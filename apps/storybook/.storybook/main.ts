@@ -25,6 +25,30 @@ const config: StorybookConfig = {
     getAbsolutePath('@storybook/addon-themes')
   ],
   framework: getAbsolutePath('@storybook/react-vite'),
+  // Storybook 11 reads the sidebar order here; parameters.options.storySort in preview is ignored.
+  storySorts: [
+    {
+      order: [
+        'Overview',
+        ['Installation', 'Brand', 'Contributing'],
+        'Foundations',
+        [
+          'Styles',
+          'Colors',
+          'Typography',
+          'Spacing',
+          'Radius',
+          'Shadows',
+          'Blur',
+          'Opacity',
+          'Motion',
+          'Z-Index'
+        ],
+        'Components',
+        'Examples'
+      ]
+    }
+  ],
   // Brand assets (favicon and sidebar mark) live with the repository's GitHub assets.
   staticDirs: [{ from: '../../../.github/assets', to: '/brand' }],
   async viteFinal(config) {
