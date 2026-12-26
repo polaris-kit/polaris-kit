@@ -6,41 +6,52 @@
  * These values ensure consistent motion across all components.
  */
 
+import { mapScale } from '../css'
+
 /* ---------------------------------- */
 /* Duration scale */
 /* ---------------------------------- */
 
-export const duration = {
-  instant: '0ms',
+/** The scale in milliseconds. */
+export const durationMilliseconds = {
+  instant: 0,
 
-  fast: '100ms',
-  normal: '200ms',
-  medium: '300ms',
+  fast: 100,
+  normal: 200,
+  medium: 300,
 
-  slow: '500ms',
-  slower: '700ms',
-  slowest: '1000ms'
+  slow: 500,
+  slower: 700,
+  slowest: 1000
 } as const
+
+export const duration = /* @__PURE__ */ mapScale(durationMilliseconds, (time) => `${time}ms`)
 
 /* ---------------------------------- */
 /* Easing curves */
 /* ---------------------------------- */
 
-export const easing = {
-  linear: 'linear',
+/** Control points of each cubic Bézier curve: x1, y1, x2, y2. */
+export const easingCurves = {
+  linear: [0, 0, 1, 1],
 
   // Standard material-like motion
-  standard: 'cubic-bezier(0.2, 0.0, 0, 1)',
+  standard: [0.2, 0, 0, 1],
 
   // Accelerate out (exit animations)
-  accelerate: 'cubic-bezier(0.3, 0, 1, 1)',
+  accelerate: [0.3, 0, 1, 1],
 
   // Decelerate in (enter animations)
-  decelerate: 'cubic-bezier(0, 0, 0.2, 1)',
+  decelerate: [0, 0, 0.2, 1],
 
   // Emphasized motion (modern UI feel)
-  emphasized: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+  emphasized: [0.2, 0.8, 0.2, 1]
 } as const
+
+export const easing = {
+  .../* @__PURE__ */ mapScale(easingCurves, (points) => `cubic-bezier(${points.join(', ')})`),
+  linear: 'linear'
+}
 
 /* ---------------------------------- */
 /* Semantic motion presets */

@@ -1,22 +1,28 @@
-import { createStyle } from './createStyle'
+import type { StyleDefinition } from '../types'
+import { defineStyle } from './defineStyle'
+import { standardDefinition } from './standard'
 
 /**
  * Glass — translucent layers. Only use it over something with color
  * (an image, brand shapes); on a flat background it reads as a weaker
  * standard. Values mix with theme colors, so it works in light and dark.
  */
-export const glassStyle = createStyle('glass', {
-  radiusControl: 'var(--radius-xl)',
-  radiusSurface: 'var(--radius-2xl)',
+export const glassDefinition: StyleDefinition = {
+  ...standardDefinition,
 
-  strokeColor: 'color-mix(in srgb, var(--color-foreground) 14%, transparent)',
-  strokeStrong: 'color-mix(in srgb, var(--color-foreground) 24%, transparent)',
+  radiusControl: 'xl',
+  radiusSurface: '2xl',
 
-  surface: 'color-mix(in srgb, var(--color-card) 70%, transparent)',
-  surfaceBlur: 'var(--blur-xl)',
-  fieldFill: 'color-mix(in srgb, var(--color-background) 45%, transparent)',
-  fieldBlur: 'var(--blur-md)',
-  outlineFill: 'color-mix(in srgb, var(--color-card) 55%, transparent)',
+  strokeColor: { color: 'foreground', amount: 0.14 },
+  strokeStrong: { color: 'foreground', amount: 0.24 },
 
-  shadowSurface: 'var(--shadow-xl)'
-})
+  surface: { color: 'card', amount: 0.7 },
+  surfaceBlur: 'xl',
+  fieldFill: { color: 'background', amount: 0.45 },
+  fieldBlur: 'md',
+  outlineFill: { color: 'card', amount: 0.55 },
+
+  shadowSurface: 'xl'
+}
+
+export const glassStyle = defineStyle('glass', glassDefinition)

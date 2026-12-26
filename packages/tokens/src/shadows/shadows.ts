@@ -5,17 +5,36 @@
  * Shadow scale inspired by Tailwind CSS and Material Design.
  */
 
-export const shadow = {
-  none: 'none',
-  xs: '0 1px 2px rgb(0 0 0 / 0.05)',
-  sm: ['0 1px 2px rgb(0 0 0 / 0.06)', '0 1px 3px rgb(0 0 0 / 0.10)'].join(', '),
-  md: ['0 4px 6px rgb(0 0 0 / 0.07)', '0 2px 4px rgb(0 0 0 / 0.06)'].join(', '),
-  lg: ['0 10px 15px rgb(0 0 0 / 0.10)', '0 4px 6px rgb(0 0 0 / 0.05)'].join(', '),
-  xl: ['0 20px 25px rgb(0 0 0 / 0.12)', '0 8px 10px rgb(0 0 0 / 0.05)'].join(', '),
-  '2xl': '0 25px 50px rgb(0 0 0 / 0.25)',
+import { mapScale, toBoxShadow, type ShadowLayer } from '../css'
 
-  inner: 'inset 0 2px 4px rgb(0 0 0 / 0.06)',
-  focus: '0 0 0 3px rgb(59 130 246 / 0.45)'
-} as const
+const black = '#000000'
+
+/** The layers of each shadow, from front to back. */
+export const shadowLayers = {
+  none: [],
+  xs: [{ y: 1, blur: 2, color: black, alpha: 0.05 }],
+  sm: [
+    { y: 1, blur: 2, color: black, alpha: 0.06 },
+    { y: 1, blur: 3, color: black, alpha: 0.1 }
+  ],
+  md: [
+    { y: 4, blur: 6, color: black, alpha: 0.07 },
+    { y: 2, blur: 4, color: black, alpha: 0.06 }
+  ],
+  lg: [
+    { y: 10, blur: 15, color: black, alpha: 0.1 },
+    { y: 4, blur: 6, color: black, alpha: 0.05 }
+  ],
+  xl: [
+    { y: 20, blur: 25, color: black, alpha: 0.12 },
+    { y: 8, blur: 10, color: black, alpha: 0.05 }
+  ],
+  '2xl': [{ y: 25, blur: 50, color: black, alpha: 0.25 }],
+
+  inner: [{ y: 2, blur: 4, color: black, alpha: 0.06, inset: true }],
+  focus: [{ spread: 3, color: '#3B82F6', alpha: 0.45 }]
+} as const satisfies Record<string, readonly ShadowLayer[]>
+
+export const shadow = /* @__PURE__ */ mapScale(shadowLayers, toBoxShadow)
 
 export type ShadowsToken = keyof typeof shadow

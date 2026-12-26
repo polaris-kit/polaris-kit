@@ -1,29 +1,35 @@
-import { createStyle } from './createStyle'
+import type { StyleDefinition } from '../types'
+import { defineStyle } from './defineStyle'
+import { standardDefinition } from './standard'
 
 /**
  * Soft — pillowy and friendly. Large radii, no strokes, diffuse depth.
  * Fields are separated by a muted fill instead of a border.
  */
-export const softStyle = createStyle('soft', {
-  displayWeight: '600',
-  displayTracking: '-0.02em',
+export const softDefinition: StyleDefinition = {
+  ...standardDefinition,
 
-  radiusControl: 'var(--radius-full)',
-  radiusSurface: 'var(--radius-3xl)',
-  radiusCheck: 'var(--radius-lg)',
+  displayWeight: 600,
+  displayTracking: -0.02,
 
-  strokeWidth: '0px',
+  radiusControl: 'full',
+  radiusSurface: '3xl',
+  radiusCheck: 'lg',
+
+  strokeWidth: 0,
   strokeColor: 'transparent',
   strokeStrong: 'transparent',
 
-  surfacePadding: 'var(--space-8)',
-  fieldFill: 'var(--color-muted)',
-  outlineFill: 'var(--color-muted)',
+  surfacePadding: 8,
+  fieldFill: 'muted',
+  outlineFill: 'muted',
 
-  shadowControl: 'var(--shadow-lg)',
-  shadowControlHover: 'var(--shadow-xl)',
-  shadowSurface: 'var(--shadow-xl)',
-  press: 'scale(0.95)',
+  shadowControl: 'lg',
+  shadowControlHover: 'xl',
+  shadowSurface: 'xl',
+  press: { scale: 0.95 },
 
-  controlHeightMd: '2.75rem'
-})
+  controlHeightMd: 44
+}
+
+export const softStyle = defineStyle('soft', softDefinition)

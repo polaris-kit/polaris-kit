@@ -1,4 +1,6 @@
-import { createStyle } from './createStyle'
+import type { StyleDefinition } from '../types'
+import { defineStyle } from './defineStyle'
+import { standardDefinition } from './standard'
 
 /**
  * Brutal — the portfolio (mateusneiva.com).
@@ -9,49 +11,52 @@ import { createStyle } from './createStyle'
  * Pairs with the olive accent on the paper theme. Load Lora, Space Grotesk and
  * IBM Plex Mono in your app.
  */
-export const brutalStyle = createStyle('brutal', {
-  fontBody: '"Space Grotesk", var(--font-family-sans)',
-  fontDisplay: 'Lora, var(--font-family-serif)',
-  fontLabel: '"Space Grotesk", var(--font-family-sans)',
-  fontMono: '"IBM Plex Mono", var(--font-family-mono)',
-  displayWeight: '500',
-  displayTracking: '-0.035em',
-  labelWeight: '500',
+export const brutalDefinition: StyleDefinition = {
+  ...standardDefinition,
 
-  radiusControl: 'var(--radius-none)',
-  radiusSurface: 'var(--radius-none)',
-  radiusCheck: 'var(--radius-none)',
-  radiusSwitch: 'var(--radius-none)',
+  fontBody: { families: ['Space Grotesk'], fallback: 'sans' },
+  fontDisplay: { families: ['Lora'], fallback: 'serif' },
+  fontLabel: { families: ['Space Grotesk'], fallback: 'sans' },
+  fontMono: { families: ['IBM Plex Mono'], fallback: 'mono' },
+  displayWeight: 500,
+  displayTracking: -0.035,
+  labelWeight: 500,
 
-  strokeColor: 'color-mix(in srgb, var(--color-foreground) 15%, transparent)',
-  strokeStrong: 'color-mix(in srgb, var(--color-foreground) 30%, transparent)',
+  radiusControl: 'none',
+  radiusSurface: 'none',
+  radiusCheck: 'none',
+  radiusSwitch: 'none',
 
-  surface: 'var(--color-card)',
-  // Inputs are a single underline on the canvas, as on the site.
+  strokeColor: { color: 'foreground', amount: 0.15 },
+  strokeStrong: { color: 'foreground', amount: 0.3 },
+
+  surface: 'card',
   fieldFill: 'transparent',
-  fieldBorderWidth: '0 0 1px 0',
-  eyebrowFont: '"IBM Plex Mono", var(--font-family-mono)',
-  eyebrowWeight: '500',
-  eyebrowTracking: '0.18em',
-  eyebrowColor: 'var(--color-primary)',
-  outlineFill: 'var(--color-muted)',
-  outlineFillHover: 'color-mix(in srgb, var(--color-foreground) 8%, var(--color-muted))',
-  outlineStrokeStrength: '0%',
-  outlineTint: '0%',
+  // Inputs are a single underline on the canvas, as on the site.
+  fieldBorderWidth: 'underline',
+  eyebrowFont: { families: ['IBM Plex Mono'], fallback: 'mono' },
+  eyebrowWeight: 500,
+  eyebrowTracking: 0.18,
+  eyebrowColor: 'primary',
+  outlineFill: 'muted',
+  outlineFillHover: { color: 'foreground', amount: 0.08, over: 'muted' },
+  outlineStrokeStrength: 0,
+  outlineTint: 0,
 
   shadowControl: 'none',
   shadowControlHover: 'none',
   shadowSurface: 'none',
-  press: 'none',
-  hoverLift: 'translate(-4px, -4px)',
-  hoverTrail:
-    'repeating-linear-gradient(135deg, var(--color-primary) 0 1px, transparent 1px 4px), var(--color-background)',
-  hoverTrailOffset: 'translate(4px, 4px)',
+  press: null,
+  hoverLift: { x: -4, y: -4 },
+  hoverTrail: { color: 'primary', angle: 135, lineWidth: 1, gap: 3, background: 'background' },
+  hoverTrailOffset: { x: 4, y: 4 },
 
-  controlHeightSm: '2.5rem',
-  controlHeightMd: '3rem',
-  controlHeightLg: '3.25rem',
-  controlPaddingSm: 'var(--space-4)',
-  controlPaddingMd: 'var(--space-5)',
-  controlPaddingLg: 'var(--space-6)'
-})
+  controlHeightSm: 40,
+  controlHeightMd: 48,
+  controlHeightLg: 52,
+  controlPaddingSm: 4,
+  controlPaddingMd: 5,
+  controlPaddingLg: 6
+}
+
+export const brutalStyle = defineStyle('brutal', brutalDefinition)

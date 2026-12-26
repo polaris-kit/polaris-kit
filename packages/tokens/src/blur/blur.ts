@@ -5,16 +5,21 @@
  * Contains both primitive blur values and semantic backdrop blur tokens.
  */
 
-export const blur = {
-  none: '0px',
-  xs: '2px',
-  sm: '4px',
-  md: '8px',
-  lg: '12px',
-  xl: '16px',
-  '2xl': '24px',
-  '3xl': '40px'
+import { mapScale } from '../css'
+
+/** The scale in pixels. */
+export const blurPixels = {
+  none: 0,
+  xs: 2,
+  sm: 4,
+  md: 8,
+  lg: 12,
+  xl: 16,
+  '2xl': 24,
+  '3xl': 40
 } as const
+
+export const blur = /* @__PURE__ */ mapScale(blurPixels, (pixels) => `${pixels}px`)
 
 /**
  * Semantic backdrop blur tokens.
