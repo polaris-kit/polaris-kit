@@ -1,4 +1,4 @@
-import { foundation } from '@polaris-kit/tokens'
+import { foundation, toBoxShadow } from '@polaris-kit/tokens'
 import { describe, expect, it } from 'vitest'
 
 import { foundationVariables } from './variables'
@@ -36,5 +36,21 @@ describe('foundation', () => {
     ['--shadow-focus', '0 0 0 3px rgb(59 130 246 / 0.45)']
   ])('writes %s as %s', (name, value) => {
     expect(variables[name]).toBe(value)
+  })
+})
+
+describe('toBoxShadow', () => {
+  it.each(['#3B82F6', '#3b82f6'])('writes the color %s as rgb', (color) => {
+    expect(toBoxShadow([{ y: 1, color, alpha: 0.5 }])).toBe('0 1px 0 rgb(59 130 246 / 0.5)')
+  })
+
+  it('reads a color with three digits', () => {
+    expect(toBoxShadow([{ y: 1, color: '#f0a', alpha: 0.5 }])).toBe('0 1px 0 rgb(255 0 170 / 0.5)')
+  })
+
+  it.each(['white', '#FFFFFF80', '#GGGGGG', 'rgb(0 0 0)'])('rejects the color %s', (color) => {
+    expect(() => toBoxShadow([{ y: 1, color, alpha: 0.5 }])).toThrow(
+      `Invalid shadow color: ${color}`
+    )
   })
 })

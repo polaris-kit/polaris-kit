@@ -14,7 +14,7 @@ export interface ShadowLayer {
   y?: number
   blur?: number
   spread?: number
-  /** `#RRGGBB`. */
+  /** `#RRGGBB` or `#RGB`; transparency goes in `alpha`. */
   color: string
   /** From 0 to 1. */
   alpha: number
@@ -50,7 +50,16 @@ function toShadowLayer({ x = 0, y = 0, blur = 0, spread = 0, color, alpha, inset
   const lengths = [x, y, blur, ...(spread ? [spread] : [])].map((length) =>
     length === 0 ? '0' : `${length}px`
   )
-  const channels = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16))
 
-  return `${inset ? 'inset ' : ''}${lengths.join(' ')} rgb(${channels.join(' ')} / ${alpha})`
+  return `${inset ? 'inset ' : ''}${lengths.join(' ')} rgb(${toChannels(color).join(' ')} / ${alpha})`
+}
+
+function toChannels(color: string) {
+  if (!/^#(?:[\da-f]{3}|[\da-f]{6})$/iu.test(color)) {
+    throw new Error(`[Polaris] Invalid shadow color: ${color}`)
+  }
+
+  const digits = color.length === 4 ? color.replaceAll(/[\da-f]/giu, '$&$&') : color
+
+  return [1, 3, 5].map((start) => Number.parseInt(digits.slice(start, start + 2), 16))
 }
