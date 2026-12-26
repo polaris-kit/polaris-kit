@@ -3,9 +3,10 @@ import { darkTheme as PolarisDarkTheme, lightTheme as PolarisLightTheme } from '
 
 // Storybook renders brandTitle as HTML when brandImage is not set.
 // The mark switches its own colour with prefers-color-scheme.
+// The mark drops 0.11em to sit on the middle of the lowercase wordmark, not of its line box.
 const shared = {
   brandTitle:
-    '<span style="display:inline-flex;align-items:center;gap:8px"><img src="./brand/mark-compact.svg" width="24" height="24" alt="" /><span style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em">polaris</span></span>',
+    '<span style="display:inline-flex;align-items:center;gap:8px"><img src="./brand/mark-compact.svg" width="24" height="24" alt="" style="position:relative;top:2px" /><span style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em">polaris</span></span>',
   brandUrl: 'https://github.com/polaris-kit/polaris-kit'
 }
 
