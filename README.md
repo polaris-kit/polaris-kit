@@ -19,6 +19,49 @@ A modern, composable and accessible React component library built for scalabilit
 
 ---
 
+## 📥 Installation
+
+```bash
+npm install @polaris-kit/react
+```
+
+`react` and `react-dom` 18 or newer are peer dependencies. The themes and tokens come with the package.
+
+---
+
+## 💡 Usage
+
+Import the stylesheet once and wrap the app in `PolarisProvider`:
+
+```tsx
+import { Button, Card, Heading, PolarisProvider, Text } from '@polaris-kit/react'
+import '@polaris-kit/react/styles.css'
+
+export function App() {
+  return (
+    <PolarisProvider theme="paperLight" look="brutal" accent="olive">
+      <Card>
+        <Heading>Hello, Polaris</Heading>
+        <Text>Change the look and the same markup turns into another design.</Text>
+        <Button>Get started</Button>
+      </Card>
+    </PolarisProvider>
+  )
+}
+```
+
+The look is set on three independent axes:
+
+| Prop     | What it changes                   | Values                                                   |
+| -------- | --------------------------------- | -------------------------------------------------------- |
+| `theme`  | Colors                            | `light` (default), `dark`, `paperLight`, `paperDark`     |
+| `look`   | Style: borders, shadows, shape... | `standard` (default), `soft`, `brutal`, `glass`, `block` |
+| `accent` | Primary color                     | `blue`, `green`, `ink`, `olive`                          |
+
+For dark mode, pass `lightTheme` and `darkTheme` instead of `theme`. The [installation guide](https://polaris-kit.github.io/polaris-kit/?path=/docs/overview-installation--docs) covers it, along with the setup for Vite and Next.js.
+
+---
+
 ## ✨ Features
 
 - ⚡ Monorepo powered by **Turborepo**
@@ -50,7 +93,7 @@ polaris-kit/
 
 ---
 
-## 🚀 Getting Started
+## 🛠️ Development
 
 ```
 pnpm install
