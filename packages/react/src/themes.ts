@@ -1,1 +1,1 @@
-export * from '@polaris-kit/themes'
+export * from '@polaris-kit/core/themes'

@@ -1,4 +1,4 @@
-import { colors } from '@polaris-kit/tokens'
+import { colors } from '../../tokens'
 import type { Accent, AccentName } from '../types'
 import { darkTheme, lightTheme } from '../themes'
 

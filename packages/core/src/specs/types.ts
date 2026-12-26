@@ -1,4 +1,4 @@
-import type { lightTheme, StyleTokens } from '@polaris-kit/themes'
+import type { lightTheme, StyleTokens } from '../themes'
 
 type ColorName = keyof typeof lightTheme.colors
 

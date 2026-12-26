@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { buttonSpec, inputSpec, switchSpec, toCss } from '@polaris-kit/specs'
+import { buttonSpec, inputSpec, switchSpec, toCss } from '@polaris-kit/core/specs'
 import { describe, expect, it } from 'vitest'
 
 const specs = { button: buttonSpec, input: inputSpec, switch: switchSpec }

@@ -1,5 +1,5 @@
 import { create } from 'storybook/theming'
-import { darkTheme as PolarisDarkTheme, lightTheme as PolarisLightTheme } from '@polaris-kit/themes'
+import { darkTheme as PolarisDarkTheme, lightTheme as PolarisLightTheme } from '@polaris-kit/core'
 
 // Storybook renders brandTitle as HTML when brandImage is not set.
 // The mark switches its own colour with prefers-color-scheme.

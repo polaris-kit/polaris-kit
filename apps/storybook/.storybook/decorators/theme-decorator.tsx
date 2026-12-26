@@ -13,8 +13,8 @@ import {
   paperDarkTheme,
   paperLightTheme,
   styles
-} from '@polaris-kit/themes'
-import type { AccentName, StyleName } from '@polaris-kit/themes'
+} from '@polaris-kit/core'
+import type { AccentName, StyleName } from '@polaris-kit/core'
 
 interface PolarisGlobals {
   theme?: 'light' | 'dark' | 'paper-light' | 'paper-dark'

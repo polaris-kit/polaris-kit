@@ -13,7 +13,7 @@
     "prepare": "husky",
     "test": "turbo run test --filter=./packages/*",
     "changeset": "changeset",
-    "generate:specs": "turbo run build --filter=@polaris-kit/specs && pnpm --filter @polaris-kit/react generate:specs"
+    "generate:specs": "turbo run build --filter=@polaris-kit/core && pnpm --filter @polaris-kit/react generate:specs"
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",

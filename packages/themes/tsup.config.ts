@@ -6,6 +6,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  treeshake: true,
-  external: ['@polaris-kit/tokens']
+  external: ['@polaris-kit/core']
 })

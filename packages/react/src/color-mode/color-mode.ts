@@ -1,4 +1,4 @@
-import type { ThemeMode } from '@polaris-kit/themes'
+import type { ThemeMode } from '@polaris-kit/core'
 
 /** A chosen mode, or `system` to follow the operating system. */
 export type ColorMode = ThemeMode | 'system'

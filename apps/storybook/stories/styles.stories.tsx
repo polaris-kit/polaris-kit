@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { applyStyle, styles } from '@polaris-kit/themes'
-import type { StyleName } from '@polaris-kit/themes'
+import { applyStyle, styles } from '@polaris-kit/core'
+import type { StyleName } from '@polaris-kit/core'
 
 import { Button, Heading, Text } from '../../../packages/react/src'
 import { Input } from '../../../packages/react/src/components/input'

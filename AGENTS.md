@@ -20,10 +20,12 @@ The look is set on three independent axes, all applied as CSS custom properties:
 
 pnpm workspace with Turborepo:
 
-- `packages/tokens`: `@polaris-kit/tokens`, raw design tokens (colors, spacing, typography, radius, shadows, motion...).
-- `packages/themes`: `@polaris-kit/themes`, themes, styles, accents and the engine that writes them as CSS variables (`src/engine`).
-- `packages/specs`: `@polaris-kit/specs`, internal and not published: sizes and colors of each component, without CSS, shared by every platform.
+- `packages/core`: `@polaris-kit/core`, what Polaris looks like, for any platform. No UI framework here. Each folder of `src` only imports from the ones above it:
+  - `tokens`: raw design tokens (colors, spacing, typography, radius, shadows, motion...).
+  - `themes`: themes, styles, accents and the engine that writes them as CSS variables (`engine`).
+  - `specs`: sizes and colors of each component, without CSS. Internal: exported as `@polaris-kit/core/specs`, with a format that may still change.
 - `packages/react`: `@polaris-kit/react`, the components (`src/components/<name>/`).
+- `packages/tokens` and `packages/themes`: re-export `@polaris-kit/core/tokens` and `/themes`, for apps that still install them. They go away in 2.0; don't add code there.
 - `apps/storybook`: Storybook for all packages, with toolbars for theme, style and accent. Docs in `apps/storybook/docs` (see `contributing.mdx` for the branch and PR workflow).
 
 ## Commands
@@ -38,10 +40,10 @@ pnpm lint             # oxlint
 pnpm test             # Vitest in every package
 pnpm build:storybook  # static Storybook
 pnpm changeset        # describe a change for release
-pnpm generate:specs   # write the component CSS that comes from packages/specs
+pnpm generate:specs   # write the component CSS that comes from the specs
 ```
 
-`test` and `check-types` depend on the packages' builds through Turbo, so `@polaris-kit/react` tests use the built `@polaris-kit/themes`.
+`test` and `check-types` depend on the packages' builds through Turbo, so `@polaris-kit/react` tests use the built `@polaris-kit/core`.
 
 ## Conventions
 
@@ -57,7 +59,7 @@ Each component folder has the same files:
 
 Components add a global `polaris-<name>` class next to the module class, so consumers can target them.
 
-### Component specs (`packages/specs/src/<name>.ts`)
+### Component specs (`packages/core/src/specs/<name>.ts`)
 
 A spec has the sizes, theme colors and style tokens of each part and state of a component, with no CSS. Layout and behavior stay in the component. Button, Input and Switch have one; the others still keep these values in their CSS.
 
@@ -73,14 +75,14 @@ Providers render no element of their own, so they have no `forwardRef`, CSS modu
 
 ### Themes and styles
 
-- Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. A built-in theme also sets its `mode` and is listed in `themes` (`packages/themes/src/themes/index.ts`). Tests in `packages/themes/src/engine/engine.test.ts` enforce this, so a new key goes into all of them.
+- Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. A built-in theme also sets its `mode` and is listed in `themes` (`packages/core/src/themes/themes/index.ts`). Tests in `packages/core/src/themes/engine/engine.test.ts` enforce this, so a new key goes into all of them.
 - A `--color-*` used in component CSS must exist in the themes. The Button has a contract test for this (`button.colors.test.ts`).
-- Tokens and built-in styles are defined without CSS: numbers in pixels, names of tokens and theme colors, and lists (`foundation` in `packages/tokens`, the `*Definition` objects in `packages/themes/src/styles`). CSS is written from them, by `packages/tokens/src/css.ts` and `defineStyle`, so other platforms can use the same source. Don't put a CSS string in a definition.
-- Custom styles are built with `createStyle`; see `packages/themes/README.md`.
+- Tokens and built-in styles are defined without CSS: numbers in pixels, names of tokens and theme colors, and lists (`foundation` in `packages/core/src/tokens`, the `*Definition` objects in `packages/core/src/themes/styles`). CSS is written from them, by `packages/core/src/tokens/css.ts` and `defineStyle`, so other platforms can use the same source. Don't put a CSS string in a definition.
+- Custom styles are built with `createStyle`; see `packages/core/README.md`.
 
 ### Tooling
 
 - Formatting with oxfmt and linting with oxlint, both run on staged files by husky + lint-staged.
 - Commit messages follow Conventional Commits, checked by commitlint.
-- Every user-facing change to a package needs a changeset (`pnpm changeset`). The three packages are versioned together (`fixed` in `.changeset/config.json`).
+- Every user-facing change to a package needs a changeset (`pnpm changeset`). The published packages are versioned together (`fixed` in `.changeset/config.json`).
 - CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests, the package build, the story tests in Chromium and WebKit and the visual tests (`pnpm --filter polaris-storybook test:visual`, references in `apps/storybook/visual/__screenshots__`; add the `update-screenshots` label to a PR to regenerate them); `pages.yml` publishes Storybook to GitHub Pages from `main`; `release.yml` versions and publishes from `main` with Changesets.

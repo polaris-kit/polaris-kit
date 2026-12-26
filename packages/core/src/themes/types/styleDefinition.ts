@@ -6,7 +6,7 @@ import type {
   ShadowLayer,
   ShadowsToken,
   SpacingToken
-} from '@polaris-kit/tokens'
+} from '../../tokens'
 
 import type { lightTheme } from '../themes/light'
 

@@ -1,4 +1,4 @@
-import { colors } from '@polaris-kit/tokens'
+import { colors } from '../../tokens'
 
 /**
  * Paper — the warm, off-white canvas of mateusneiva.com.

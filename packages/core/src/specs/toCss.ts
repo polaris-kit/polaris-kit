@@ -1,5 +1,5 @@
-import { standardStyle, type StyleTokens } from '@polaris-kit/themes'
-import { toRem } from '@polaris-kit/tokens'
+import { standardStyle, type StyleTokens } from '../themes'
+import { toRem } from '../tokens'
 
 import type { ComponentSpec, SpecColor, SpecLength, SpecProperties } from './types'
 
@@ -101,7 +101,7 @@ export function toCss(name: string, { base, variants = {} }: ComponentSpec): str
   )
 
   return [
-    `/* Generated from packages/specs. To change it, edit the spec and run \`pnpm generate:specs\`. */\n`,
+    `/* Generated from packages/core/src/specs. To change it, edit the spec and run \`pnpm generate:specs\`. */\n`,
     ...(parts.length > 0 ? [rule('base', parts)] : []),
     ...options
   ].join('\n')

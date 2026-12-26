@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
-import type { ThemeMode } from '@polaris-kit/themes'
+import type { ThemeMode } from '@polaris-kit/core'
 
 import {
   colorModeAttribute,

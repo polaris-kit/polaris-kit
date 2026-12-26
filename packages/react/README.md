@@ -68,7 +68,7 @@ Pass `lightTheme` and `darkTheme` instead of `theme`, and render `ColorModeScrip
 
 ## Themes
 
-The theme engine from `@polaris-kit/themes` comes with this package, for what the provider doesn't cover, such as a section in another style. Import it from `@polaris-kit/react/themes`:
+The theme engine from `@polaris-kit/core` comes with this package, for what the provider doesn't cover, such as a section in another style. Import it from `@polaris-kit/react/themes`:
 
 ```ts
 import {

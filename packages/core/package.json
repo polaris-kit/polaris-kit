@@ -1,0 +1,76 @@
+{
+  "name": "@polaris-kit/core",
+  "version": "1.3.0",
+  "description": "The core of Polaris UI: design tokens, themes, styles and accents, for any platform.",
+  "keywords": [
+    "css-variables",
+    "design-system",
+    "design-tokens",
+    "polaris-ui",
+    "themes",
+    "theming",
+    "tokens",
+    "ui"
+  ],
+  "homepage": "https://polaris-kit.github.io/polaris-kit/",
+  "bugs": {
+    "url": "https://github.com/polaris-kit/polaris-kit/issues"
+  },
+  "license": "MIT",
+  "author": "Mateus Neiva",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polaris-kit/polaris-kit.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.mjs",
+      "require": "./dist/tokens.js"
+    },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "import": "./dist/themes.mjs",
+      "require": "./dist/themes.js"
+    },
+    "./specs": {
+      "types": "./dist/specs.d.ts",
+      "import": "./dist/specs.mjs",
+      "require": "./dist/specs.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@storybook/react": "11.1.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "19.3.1",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
