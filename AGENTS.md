@@ -67,6 +67,7 @@ Providers render no element of their own, so they have no `forwardRef`, CSS modu
 
 - Every theme must define the same color keys as `lightTheme`, and every style the same token keys as `standard`. A built-in theme also sets its `mode` and is listed in `themes` (`packages/themes/src/themes/index.ts`). Tests in `packages/themes/src/engine/engine.test.ts` enforce this, so a new key goes into all of them.
 - A `--color-*` used in component CSS must exist in the themes. The Button has a contract test for this (`button.colors.test.ts`).
+- Tokens and built-in styles are defined without CSS: numbers in pixels, names of tokens and theme colors, and lists (`foundation` in `packages/tokens`, the `*Definition` objects in `packages/themes/src/styles`). CSS is written from them, by `packages/tokens/src/css.ts` and `defineStyle`, so other platforms can use the same source. Don't put a CSS string in a definition.
 - Custom styles are built with `createStyle`; see `packages/themes/README.md`.
 
 ### Tooling
