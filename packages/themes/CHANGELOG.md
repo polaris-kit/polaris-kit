@@ -1,5 +1,12 @@
 # @polaris-kit/themes
 
+## 1.3.0
+
+### Patch Changes
+
+- Updated dependencies [88b42f9]
+  - @polaris-kit/tokens@1.3.0
+
 ## 1.2.0
 
 ### Minor Changes
