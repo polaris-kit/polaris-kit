@@ -158,12 +158,14 @@ release together on the same version.
 
 1. Push / merge to `main` with pending changesets.
 2. The **Release** workflow opens (or updates) a `chore: version packages` PR.
-3. Merging that PR bumps versions, writes `CHANGELOG.md` files and publishes
-   to **npmjs** (`@polaris-kit/*`).
+3. Merging that PR bumps versions, writes `CHANGELOG.md` files and stages the
+   packages on **npmjs** (`@polaris-kit/*`). They are not public yet.
+4. A maintainer approves each staged package on npmjs with 2FA, `tokens` first,
+   then `themes` and `react`. That publishes them.
 
 You need merge access, and npm Trusted Publishing set up for the three
-packages, for the automated publish to succeed — contributors only
-need to add the changeset file in the feature PR.
+packages with `npm stage publish` allowed, for the automated staging to
+succeed — contributors only need to add the changeset file in the feature PR.
 
 ## Adding a component
 

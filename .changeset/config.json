@@ -5,6 +5,7 @@
   "fixed": [["@polaris-kit/react", "@polaris-kit/tokens", "@polaris-kit/themes"]],
   "linked": [],
   "access": "public",
+  "stagedPublishing": true,
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": ["polaris-storybook"]
