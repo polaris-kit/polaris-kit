@@ -3,7 +3,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs'
 
-import { getThemeCss, lightTheme, standardStyle } from '@polaris-kit/themes'
+import { getThemeCss, lightTheme, standardStyle } from '@polaris-kit/core'
 import { describe, expect, it } from 'vitest'
 
 /*

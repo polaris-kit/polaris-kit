@@ -2,49 +2,24 @@
 
 # @polaris-kit/tokens
 
-Design tokens for **Polaris** — the primitive values (colors, spacing, radius, typography, shadows, motion and more) that power the design system.
+The design tokens of **Polaris**, now part of [`@polaris-kit/core`](https://www.npmjs.com/package/@polaris-kit/core).
 
 [![npm version](https://img.shields.io/npm/v/@polaris-kit/tokens.svg)](https://www.npmjs.com/package/@polaris-kit/tokens)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Storybook](https://img.shields.io/badge/storybook-docs-ff4785.svg)](https://polaris-kit.github.io/polaris-kit/)
 
-📚 **[Live documentation (Storybook)](https://polaris-kit.github.io/polaris-kit/)**
-
-## Installation
+This package exports the same as `@polaris-kit/core/tokens` and keeps working until Polaris 2.0. In new code, install the core:
 
 ```bash
-npm install @polaris-kit/tokens
+npm install @polaris-kit/core
 # or
-pnpm add @polaris-kit/tokens
+pnpm add @polaris-kit/core
 ```
 
-## Usage
-
-```ts
-import { colors, spacing, radius, typography } from '@polaris-kit/tokens'
-
-console.log(colors, spacing, radius, typography)
+```diff
+- import { spacing } from '@polaris-kit/tokens'
++ import { spacing } from '@polaris-kit/core'
 ```
-
-Tokens are primitives and contain no business logic. Use [`@polaris-kit/themes`](https://www.npmjs.com/package/@polaris-kit/themes) to map them to CSS variables at runtime.
-
-### Without CSS
-
-Lengths, shadows, durations and the other values above are CSS strings. `foundation` has the same tokens as numbers and lists, for platforms that don't read CSS:
-
-```ts
-import { foundation, spacing } from '@polaris-kit/tokens'
-
-spacing[4] // '1rem'
-foundation.spacing[4] // 16, in pixels
-foundation.shadow.xs // [{ y: 1, blur: 2, color: '#000000', alpha: 0.05 }]
-```
-
-`toRem`, `toFontFamily` and `toBoxShadow` write values of your own as CSS in the same way.
-
-## Documentation
-
-Explore the design tokens in the [Storybook Foundations](https://polaris-kit.github.io/polaris-kit/).
 
 ## License
 

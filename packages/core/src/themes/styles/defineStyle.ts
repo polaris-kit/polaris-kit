@@ -1,4 +1,4 @@
-import { toBoxShadow, toFontFamily, toRem } from '@polaris-kit/tokens'
+import { toBoxShadow, toFontFamily, toRem } from '../../tokens'
 
 import { escapeName } from '../internal/utils/escapeName'
 import { toKebabCase } from '../internal/utils/toKebabCase'

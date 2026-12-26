@@ -14,7 +14,7 @@ function getAbsolutePath(value: string) {
 const config: StorybookConfig = {
   stories: [
     '../../../packages/react/src/**/*.stories.@(ts|tsx)',
-    '../../../packages/tokens/src/**/*.@(mdx)',
+    '../../../packages/core/src/tokens/**/*.@(mdx)',
     '../docs/**/*.@(mdx)',
     '../stories/**/*.stories.@(ts|tsx)'
   ],

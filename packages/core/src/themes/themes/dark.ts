@@ -1,4 +1,4 @@
-import { colors } from '@polaris-kit/tokens'
+import { colors } from '../../tokens'
 
 export const darkTheme = {
   mode: 'dark' as const,

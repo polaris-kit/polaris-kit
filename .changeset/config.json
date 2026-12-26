@@ -2,7 +2,9 @@
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@polaris-kit/react", "@polaris-kit/tokens", "@polaris-kit/themes"]],
+  "fixed": [
+    ["@polaris-kit/core", "@polaris-kit/react", "@polaris-kit/tokens", "@polaris-kit/themes"]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

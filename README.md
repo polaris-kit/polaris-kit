@@ -115,8 +115,8 @@ Documentation is published automatically to **GitHub Pages** on every push to `m
 ## 📦 Packages
 
 - `@polaris-kit/react` → React components
-- `@polaris-kit/tokens` → Design tokens
-- `@polaris-kit/themes` → Theme engine + light/dark themes
+- `@polaris-kit/core` → Design tokens, themes, styles and accents
+- `@polaris-kit/tokens` and `@polaris-kit/themes` → Parts of the core, kept for compatibility until 2.0
 
 ---
 

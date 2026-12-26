@@ -57,11 +57,10 @@
     "generate:specs": "vitest run src/components/specs.test.ts --update"
   },
   "dependencies": {
-    "@polaris-kit/themes": "workspace:*",
+    "@polaris-kit/core": "workspace:*",
     "@radix-ui/react-slot": "1.5.4"
   },
   "devDependencies": {
-    "@polaris-kit/specs": "workspace:*",
     "@storybook/react": "11.1.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

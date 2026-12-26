@@ -3,7 +3,7 @@
 
 import { readFileSync } from 'node:fs'
 
-import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme } from '@polaris-kit/themes'
+import { darkTheme, lightTheme, paperDarkTheme, paperLightTheme } from '@polaris-kit/core'
 import { describe, expect, it } from 'vitest'
 
 import type { ButtonProps } from './button'

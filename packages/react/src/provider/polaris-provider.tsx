@@ -12,7 +12,7 @@ import {
   type Theme,
   type ThemeMode,
   type ThemeName
-} from '@polaris-kit/themes'
+} from '@polaris-kit/core'
 
 interface PolarisProviderBaseProps {
   /** A built-in style name or one made with `createStyle`. Defaults to `standard`. */

@@ -1,4 +1,4 @@
-import { darkTheme as PolarisDarkTheme, lightTheme as PolarisLightTheme } from '@polaris-kit/themes'
+import { darkTheme as PolarisDarkTheme, lightTheme as PolarisLightTheme } from '@polaris-kit/core'
 
 type ThemeColors = typeof PolarisLightTheme.colors
 

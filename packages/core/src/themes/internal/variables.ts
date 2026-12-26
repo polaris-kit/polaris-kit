@@ -13,7 +13,7 @@ import {
   fontWeight,
   lineHeight,
   letterSpacing
-} from '@polaris-kit/tokens'
+} from '../../tokens'
 
 import type { Accent, Style, Theme, ThemeMode } from '../types'
 import type { TokenPrimitive, TokenTree } from '../types/token'

@@ -1,4 +1,4 @@
-/* Generated from packages/specs. To change it, edit the spec and run `pnpm generate:specs`. */
+/* Generated from packages/core/src/specs. To change it, edit the spec and run `pnpm generate:specs`. */
 
 .base {
   --input-field-height: var(--style-control-height-md, 2.5rem);

@@ -1,4 +1,4 @@
-import { foundation, toBoxShadow } from '@polaris-kit/tokens'
+import { foundation, toBoxShadow } from '../../tokens'
 import { describe, expect, it } from 'vitest'
 
 import { foundationVariables } from './variables'

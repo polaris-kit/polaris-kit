@@ -7,7 +7,7 @@ import {
   paperDarkTheme,
   paperLightTheme,
   type Theme
-} from '@polaris-kit/themes'
+} from '@polaris-kit/core'
 import { render, screen } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, expectTypeOf, it } from 'vitest'

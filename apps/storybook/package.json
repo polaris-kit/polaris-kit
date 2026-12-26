@@ -15,7 +15,7 @@
     "test:visual:update": "playwright test --update-snapshots"
   },
   "dependencies": {
-    "@polaris-kit/themes": "workspace:*",
+    "@polaris-kit/core": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.4"
