@@ -44,8 +44,8 @@ describe('built-in style definitions', () => {
     }
 
     for (const value of Object.values(style.tokens)) {
-      for (const [, name] of value.matchAll(/var\((--[\w-]+)/gu)) {
-        expect(variables).toHaveProperty([name])
+      for (const [, name] of value.matchAll(/var\(([^,)]+)/gu)) {
+        expect(variables).toHaveProperty([name.replaceAll('\\', '')])
       }
     }
   })
@@ -62,6 +62,10 @@ describe('defineStyle', () => {
     expect(tokens.surface).toBe('var(--color-muted-foreground)')
     expect(tokens.radiusControl).toBe('var(--radius-2xl)')
     expect(tokens.surfacePadding).toBe('var(--space-8)')
+  })
+
+  it('escapes the dot of a fractional spacing token', () => {
+    expect(css({ controlPaddingSm: 2.5 }).controlPaddingSm).toBe(String.raw`var(--space-2\.5)`)
   })
 
   it('writes mixed colors, over transparent unless told otherwise', () => {

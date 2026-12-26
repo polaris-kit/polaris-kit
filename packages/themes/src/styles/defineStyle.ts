@@ -1,5 +1,6 @@
 import { toBoxShadow, toFontFamily, toRem } from '@polaris-kit/tokens'
 
+import { escapeName } from '../internal/utils/escapeName'
 import { toKebabCase } from '../internal/utils/toKebabCase'
 import type {
   Style,
@@ -13,7 +14,7 @@ import type {
 } from '../types'
 
 function variable(group: string) {
-  return (token: string | number) => `var(--${group}-${token})`
+  return (token: string | number) => `var(${escapeName(`--${group}-${token}`)})`
 }
 
 const radius = variable('radius')

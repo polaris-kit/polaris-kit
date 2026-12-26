@@ -7,6 +7,7 @@ import {
   themeVariables,
   type CssVariables
 } from '../internal/variables'
+import { escapeName } from '../internal/utils/escapeName'
 
 interface ThemeCssBaseOptions {
   style?: Style
@@ -32,15 +33,6 @@ export type ThemeCssOptions = ThemeCssBaseOptions & ThemeCssAccentOptions
  * `<style>` tag the CSS is rendered in.
  */
 const unsafe = /[;{}<]/u
-
-/**
- * Escapes the characters a CSS identifier can't hold, so `--space-0.5`
- * becomes `--space-0\.5`. The DOM accepts the raw name from
- * `setProperty`, but a stylesheet would drop the declaration.
- */
-function escapeName(name: string) {
-  return name.replaceAll(/[^\w-]/gu, '\\$&')
-}
 
 /**
  * Returns the CSS variables of a theme, style and accent as one rule, the
