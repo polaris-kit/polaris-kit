@@ -7,5 +7,6 @@
   "semi": false,
   "trailingComma": "none",
   "htmlWhitespaceSensitivity": "ignore",
-  "embeddedLanguageFormatting": "auto"
+  "embeddedLanguageFormatting": "auto",
+  "ignorePatterns": ["**/*.generated.module.css"]
 }

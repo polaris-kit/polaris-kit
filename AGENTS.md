@@ -22,6 +22,7 @@ pnpm workspace with Turborepo:
 
 - `packages/tokens`: `@polaris-kit/tokens`, raw design tokens (colors, spacing, typography, radius, shadows, motion...).
 - `packages/themes`: `@polaris-kit/themes`, themes, styles, accents and the engine that writes them as CSS variables (`src/engine`).
+- `packages/specs`: `@polaris-kit/specs`, internal and not published: sizes and colors of each component, without CSS, shared by every platform.
 - `packages/react`: `@polaris-kit/react`, the components (`src/components/<name>/`).
 - `apps/storybook`: Storybook for all packages, with toolbars for theme, style and accent. Docs in `apps/storybook/docs` (see `contributing.mdx` for the branch and PR workflow).
 
@@ -37,6 +38,7 @@ pnpm lint             # oxlint
 pnpm test             # Vitest in every package
 pnpm build:storybook  # static Storybook
 pnpm changeset        # describe a change for release
+pnpm generate:specs   # write the component CSS that comes from packages/specs
 ```
 
 `test` and `check-types` depend on the packages' builds through Turbo, so `@polaris-kit/react` tests use the built `@polaris-kit/themes`.
@@ -54,6 +56,12 @@ Each component folder has the same files:
 - `index.ts`: re-exports; every component is also exported from `packages/react/src/index.ts`.
 
 Components add a global `polaris-<name>` class next to the module class, so consumers can target them.
+
+### Component specs (`packages/specs/src/<name>.ts`)
+
+A spec has the sizes, theme colors and style tokens of each part and state of a component, with no CSS. Layout and behavior stay in the component. Button, Input and Switch have one; the others still keep these values in their CSS.
+
+`<name>.generated.module.css` is written from the spec and declares variables such as `--switch-thumb-size`, which `<name>.module.css` gets with `composes` and reads. Don't edit it: change the spec and run `pnpm generate:specs`. `specs.test.ts` fails when it is out of date. The variables go on the component, not on `:root`, so a theme applied to part of the page still works.
 
 ### Providers (`packages/react/src/provider/`)
 
