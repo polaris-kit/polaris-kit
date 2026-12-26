@@ -8,7 +8,6 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Global theme',
-      defaultValue: 'light',
       toolbar: {
         title: 'Theme',
         items: [
@@ -21,7 +20,6 @@ const preview: Preview = {
     },
     style: {
       description: 'Visual style (shape, depth, stroke, display type)',
-      defaultValue: 'standard',
       toolbar: {
         title: 'Style',
         icon: 'component',
@@ -37,7 +35,6 @@ const preview: Preview = {
     },
     accent: {
       description: 'Accent (primary color family)',
-      defaultValue: 'blue',
       toolbar: {
         title: 'Accent',
         icon: 'paintbrush',

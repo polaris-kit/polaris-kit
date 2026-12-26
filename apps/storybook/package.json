@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "check-types": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
