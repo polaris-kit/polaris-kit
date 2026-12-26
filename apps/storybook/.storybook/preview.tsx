@@ -57,18 +57,6 @@ const preview: Preview = {
     accent: 'blue'
   },
   parameters: {
-    options: {
-      storySort: {
-        order: [
-          'Overview',
-          ['Installation', 'Contributing'],
-          'Foundations',
-          ['Styles'],
-          'Components'
-        ]
-      }
-    },
-
     docs: {
       container: CustomDocsContainer
     },
