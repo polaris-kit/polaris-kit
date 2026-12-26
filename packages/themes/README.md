@@ -111,15 +111,36 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - It doesn't set `data-style` or `data-accent`; add them yourself if your CSS reads them.
 - It throws on a value or selector with `;`, `{`, `}` or `<`, which could end the rule or the `<style>` tag.
 
+## Outside the browser
+
+`resolveTheme` returns the final values of a theme, accent and style, for renderers that don't read CSS, such as native toolkits:
+
+```ts
+import { accents, paperLightTheme, resolveTheme, styles } from '@polaris-kit/themes'
+
+const { colors, style } = resolveTheme({
+  theme: paperLightTheme,
+  accent: accents.olive,
+  style: styles.brutal
+})
+
+colors.primary // '#415B16FF'
+style.controlHeightMd // 48
+style.fieldBorderWidth // { top: 0, right: 0, bottom: 1, left: 0 }
+```
+
+- Colors are `#RRGGBBAA`, lengths are pixels (`1rem` is 16), tracking is a multiple of the font size and shadows are lists of layers.
+- It reads the kinds of values the built-in styles use. For anything else in a style of your own, such as an image as a surface, it throws and names the token.
+
 ## Exports
 
 - `themes`, `lightTheme`, `darkTheme` — built-in themes, each with its `mode`
 - `paperLightTheme`, `paperDarkTheme` — the warm off-white (and near-black) canvas of mateusneiva.com, with olive as primary
 - `styles`, `standardStyle`, `softStyle`, `brutalStyle`, `glassStyle`, `blockStyle` — built-in styles
 - `accents`, `blueAccent`, `greenAccent`, `inkAccent`, `oliveAccent` — built-in accents
-- `createTheme`, `applyTheme`, `applyFoundationTokens`, `getThemeCss` — theme engine utilities
+- `createTheme`, `applyTheme`, `applyFoundationTokens`, `getThemeCss`, `resolveTheme` — theme engine utilities
 - `createStyle`, `applyStyle`, `applyAccent` — style and accent utilities
-- `Theme`, `ThemeMode`, `ThemeName`, `ThemeCssOptions`, `Style`, `StyleName`, `StyleTokens`, `Accent`, `AccentName`, `AccentColors` — types
+- `Theme`, `ThemeMode`, `ThemeName`, `ThemeCssOptions`, `ResolveThemeOptions`, `ResolvedTheme`, `ResolvedStyle`, `ResolvedShadow`, `ResolvedTransform`, `ResolvedSides`, `ResolvedHatch`, `Style`, `StyleName`, `StyleTokens`, `Accent`, `AccentName`, `AccentColors` — types
 
 ## Documentation
 

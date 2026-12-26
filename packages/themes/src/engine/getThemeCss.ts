@@ -20,7 +20,7 @@ interface ThemeCssBaseOptions {
  * An accent needs a mode: the theme's `mode`, or `mode` here for a theme
  * without one.
  */
-type ThemeCssAccentOptions =
+export type ThemeCssAccentOptions =
   | { theme: Theme; accent?: undefined; mode?: ThemeMode }
   | { theme: Theme & { mode: ThemeMode }; accent: Accent; mode?: ThemeMode }
   | { theme: Theme; accent?: Accent; mode: ThemeMode }

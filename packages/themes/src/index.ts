@@ -40,9 +40,16 @@ export {
   applyFoundationTokens,
   applyStyle,
   applyAccent,
-  getThemeCss
+  getThemeCss,
+  resolveTheme
 } from './engine'
-export type { ThemeCssOptions } from './engine'
+export type { ResolvedStyle, ResolvedTheme, ResolveThemeOptions, ThemeCssOptions } from './engine'
+export type {
+  ResolvedHatch,
+  ResolvedShadow,
+  ResolvedSides,
+  ResolvedTransform
+} from './internal/cssValues'
 
 /* ---------------------------------- */
 /* Types */
