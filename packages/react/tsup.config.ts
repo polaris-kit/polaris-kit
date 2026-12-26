@@ -7,5 +7,7 @@ export default defineConfig({
   clean: true,
   external: ['react', 'react-dom', '@polaris-kit/themes'],
   // This ensures CSS is extracted to a single file
-  injectStyle: false
+  injectStyle: false,
+  // tsup reads every .css as global CSS by default, which leaves the CSS Modules imports empty.
+  loader: { '.css': 'local-css' }
 })
