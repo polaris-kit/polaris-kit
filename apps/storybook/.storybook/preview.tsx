@@ -61,7 +61,7 @@ const preview: Preview = {
       storySort: {
         order: [
           'Overview',
-          ['Installation', 'Contributing', 'Brand'],
+          ['Installation', 'Contributing'],
           'Foundations',
           ['Styles'],
           'Components'
