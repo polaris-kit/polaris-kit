@@ -12,8 +12,10 @@ const shared = {
 export const darkTheme = create({
   ...shared,
   base: 'dark',
-  colorPrimary: '#F87171',
-  colorSecondary: '#F87171',
+  // red.500: Storybook darkens it by 18% behind the white text of the selected item
+  // (6:1), and it still reads as link text on the dark background (5.3:1).
+  colorPrimary: '#EF4444',
+  colorSecondary: '#EF4444',
   appBg: PolarisDarkTheme.colors.background,
   appContentBg: PolarisDarkTheme.colors.background,
   appBorderColor: PolarisDarkTheme.colors.border,
