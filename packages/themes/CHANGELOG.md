@@ -1,5 +1,24 @@
 # @polaris-kit/themes
 
+## 1.2.0
+
+### Minor Changes
+
+- bdac327: Add `getThemeCss`, which returns the variables of a theme, accent and style as CSS text, to render in a `<style>` tag on the server so the first frame already has the theme. Also export the `Theme` type, which `applyTheme` takes.
+- 3c6f842: Add `themes`, the built-in themes keyed by name (`light`, `dark`, `paperLight`, `paperDark`), like `styles` and `accents`. Each built-in theme now has a `mode`, and `getThemeCss` takes the accent mode from it, so `mode` is only needed for a theme of your own without one.
+
+### Patch Changes
+
+- 2b9a55d: `PolarisProvider` throws for an unknown `theme`, `look` or `accent` name instead of ignoring it. `getThemeCss` and `PolarisProvider` now require `mode` in their types when an accent goes with a theme that has none, and `themes` is typed with each theme's `mode`.
+- 282e12c: Update `@radix-ui/react-slot`, used by `asChild`, from 1.1.0 to 1.5.4.
+- 82a6770: Point the package homepage and README links to the Storybook on GitHub Pages (https://polaris-kit.github.io/polaris-kit/), which replaces Chromatic.
+- 3395663: Replace `any` in the theme types: extra keys on `Theme` are now `unknown` instead of `any`, and `createTheme` takes any `object`.
+- 2e4083a: Build with tsup 9. The published source maps now resolve: the `sourceMappingURL` of each bundle pointed to a missing `out.js.map`.
+- Updated dependencies [282e12c]
+- Updated dependencies [82a6770]
+- Updated dependencies [2e4083a]
+  - @polaris-kit/tokens@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes

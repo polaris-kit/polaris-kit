@@ -1,6 +1,6 @@
 {
   "name": "@polaris-kit/tokens",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Design tokens for Polaris UI — colors, spacing, radius, typography, shadows, motion and more.",
   "keywords": [
     "design-system",

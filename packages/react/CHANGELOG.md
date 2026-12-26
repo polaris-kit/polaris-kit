@@ -1,5 +1,28 @@
 # @polaris-kit/react
 
+## 1.2.0
+
+### Minor Changes
+
+- 41d2b36: Add dark mode. `PolarisProvider` takes `lightTheme` and `darkTheme` instead of `theme`, and `data-color-mode` on `<html>` picks one; the accent follows the mode. `ColorModeScript`, rendered in `<head>`, sets that attribute from the stored choice or the system before the page paints, and `useColorMode()` returns `{ mode, resolvedMode, setMode }` to switch between `light`, `dark` and `system`. Without JavaScript the page follows `prefers-color-scheme`.
+- 3c6f842: Add `PolarisProvider`, which applies a theme, style and accent to the page: `<PolarisProvider theme="paperLight" look="brutal" accent="olive">`. It renders their CSS variables on `:root` in a `<style>` tag, so a server-rendered page, a Next.js Server Component included, paints with the theme from the first frame. It replaces calling `applyFoundationTokens`, `applyTheme`, `applyAccent` and `applyStyle` at startup, which stay available from `@polaris-kit/react/themes`.
+- fced42c: `@polaris-kit/react` now depends on `@polaris-kit/themes` and re-exports it from `@polaris-kit/react/themes`, so installing `@polaris-kit/react` is enough. Apps using pnpm or Yarn PnP couldn't import `@polaris-kit/themes` without installing it themselves, which the installation guide didn't say.
+
+### Patch Changes
+
+- 2b9a55d: `PolarisProvider` throws for an unknown `theme`, `look` or `accent` name instead of ignoring it. `getThemeCss` and `PolarisProvider` now require `mode` in their types when an accent goes with a theme that has none, and `themes` is typed with each theme's `mode`.
+- 282e12c: Update `@radix-ui/react-slot`, used by `asChild`, from 1.1.0 to 1.5.4.
+- 82a6770: Point the package homepage and README links to the Storybook on GitHub Pages (https://polaris-kit.github.io/polaris-kit/), which replaces Chromatic.
+- 2e4083a: Build with tsup 9. The published source maps now resolve: the `sourceMappingURL` of each bundle pointed to a missing `out.js.map`.
+- Updated dependencies [2b9a55d]
+- Updated dependencies [282e12c]
+- Updated dependencies [82a6770]
+- Updated dependencies [bdac327]
+- Updated dependencies [3c6f842]
+- Updated dependencies [3395663]
+- Updated dependencies [2e4083a]
+  - @polaris-kit/themes@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
