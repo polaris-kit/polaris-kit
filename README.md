@@ -37,7 +37,7 @@ A modern, composable and accessible React component library built for scalabilit
 ## 🏗️ Architecture
 
 ```
-polaris-ui/
+polaris-kit/
 ├── apps/
 │   └── storybook/
 ├── packages/
@@ -124,4 +124,4 @@ Every push to main:
 
 ## 📄 License
 
-MIT © Polaris UI
+MIT © Mateus Neiva

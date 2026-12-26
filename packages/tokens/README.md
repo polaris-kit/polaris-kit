@@ -1,6 +1,8 @@
+<img src="https://raw.githubusercontent.com/polaris-kit/polaris-kit/main/.github/assets/mark.svg" alt="" width="64" height="64" />
+
 # @polaris-kit/tokens
 
-Design tokens for **Polaris UI** — the primitive values (colors, spacing, radius, typography, shadows, motion and more) that power the design system.
+Design tokens for **Polaris** — the primitive values (colors, spacing, radius, typography, shadows, motion and more) that power the design system.
 
 [![npm version](https://img.shields.io/npm/v/@polaris-kit/tokens.svg)](https://www.npmjs.com/package/@polaris-kit/tokens)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

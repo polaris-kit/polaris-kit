@@ -1,6 +1,8 @@
+<img src="https://raw.githubusercontent.com/polaris-kit/polaris-kit/main/.github/assets/mark.svg" alt="" width="64" height="64" />
+
 # @polaris-kit/themes
 
-Theme engine and ready-to-use light/dark themes for **Polaris UI**. Maps [`@polaris-kit/tokens`](https://www.npmjs.com/package/@polaris-kit/tokens) to CSS variables at runtime.
+Theme engine and ready-to-use light/dark themes for **Polaris**. Maps [`@polaris-kit/tokens`](https://www.npmjs.com/package/@polaris-kit/tokens) to CSS variables at runtime.
 
 [![npm version](https://img.shields.io/npm/v/@polaris-kit/themes.svg)](https://www.npmjs.com/package/@polaris-kit/themes)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

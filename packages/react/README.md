@@ -1,6 +1,8 @@
+<img src="https://raw.githubusercontent.com/polaris-kit/polaris-kit/main/.github/assets/mark.svg" alt="" width="64" height="64" />
+
 # @polaris-kit/react
 
-Modern, composable and accessible React component library for **Polaris UI**.
+Modern, composable and accessible React component library for **Polaris**.
 
 [![npm version](https://img.shields.io/npm/v/@polaris-kit/react.svg)](https://www.npmjs.com/package/@polaris-kit/react)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
